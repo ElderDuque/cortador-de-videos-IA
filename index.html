@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap');
 
   :root {
     --bg: #0d0f10;
@@ -548,6 +548,159 @@
     padding: 4px;
     line-height: 1;
   }
+
+  /* ===== Calendário, posts e artes ===== */
+  .tabs { gap: 6px; }
+  .tabs .tab-btn { padding: 12px 2px; font-size: 12px; }
+
+  input[type="date"], input[type="time"] {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color-scheme: dark;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+  .field-gap { margin-bottom: 12px; }
+
+  .cal-item {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .cal-item.is-fixed { border-left-color: #6a7478; }
+  .cal-item.is-done { opacity: 0.55; }
+  .cal-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .cal-title { font-weight: 600; font-size: 14.5px; margin: 3px 0 4px; }
+  .cal-theme { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    border-radius: 20px;
+    padding: 1px 7px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .badge.ok { color: var(--ok); border-color: var(--ok); }
+  .cal-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .cal-actions .cut-btn { margin-top: 0; flex: 2; }
+  .cal-actions .used-btn { flex: 1; }
+
+  details.post-details {
+    margin-top: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.post-details > summary {
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ok);
+    padding: 4px 0;
+  }
+  .post-block { margin-top: 12px; }
+  .post-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .post-text {
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .post-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .post-actions button {
+    flex: 1;
+    min-width: 120px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    border-radius: 6px;
+    padding: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .post-actions button.solid { background: var(--accent); color: #0d0f10; border-color: var(--accent); }
+  .post-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+
+  details.profile-box > summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 2px 0;
+  }
+  details.profile-box[open] > summary { margin-bottom: 12px; }
+
+  .art-wrap { text-align: center; margin: 14px 0 6px; }
+  #artCanvas {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #1c100d;
+  }
+  .art-btn-row { display: flex; gap: 8px; margin-top: 8px; }
+  .art-btn-row .primary, .art-btn-row label.primary { margin-top: 0; }
+  button.ghost, label.ghost {
+    flex: 1;
+    display: block;
+    text-align: center;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    border-radius: 8px;
+    padding: 11px 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -626,6 +779,8 @@
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tabNewBtn" onclick="showTab('new')">Novo corte</button>
     <button type="button" class="tab-btn" id="tabHistoryBtn" onclick="showTab('history')">Histórico</button>
+    <button type="button" class="tab-btn" id="tabCalendarBtn" onclick="showTab('calendar')">Calendário</button>
+    <button type="button" class="tab-btn" id="tabArtBtn" onclick="showTab('art')">Artes</button>
   </div>
 
   <div id="viewNew">
@@ -761,7 +916,6 @@
     <div class="note">A transcrição do vídeo é manual (cole o texto) ou via link do YouTube (busca a legenda automática). Colar o texto direto costuma ser o mais rápido pra vídeos próprios.<br><br>O corte agora grava o trecho em tempo real direto do navegador (sem custo, sem baixar nada pesado) — então baixar um corte de 1 minuto leva cerca de 1 minuto. O arquivo baixado é .webm (funciona bem pra reupload nas redes sociais).</div>
   </div>
 
-  </div>
 
   <div class="step" id="pauseStep">
     <div class="step-label"><span class="step-num">5</span>Cortar pausas do vídeo</div>
@@ -832,6 +986,8 @@
     </div>
   </div>
 
+  </div>
+
   <div id="viewHistory" style="display:none;">
     <div class="step">
       <div class="step-label">Sugestões guardadas neste navegador</div>
@@ -840,18 +996,173 @@
     </div>
   </div>
 
+  <div id="viewCalendar" style="display:none;">
+
+    <div class="step" id="weekStep">
+      <div class="step-label"><span class="step-num">★</span>Sugestões da semana</div>
+      <div id="weekSummary" class="cal-theme" style="margin-bottom:10px;"></div>
+      <div id="weekList"></div>
+      <button type="button" class="primary" id="weekGenBtn">Gerar posts do que falta</button>
+      <div id="weekProgress" class="note" style="display:none; border-top:none; padding-top:6px;"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">1</span>Identidade da igreja</div>
+      <details class="profile-box">
+        <summary>Nome, tom de voz e hashtags (toque pra editar)</summary>
+        <label class="field-label">Nome como aparece nos posts</label>
+        <input type="text" id="profName" class="field-gap">
+        <label class="field-label">Cidade / local</label>
+        <input type="text" id="profPlace" class="field-gap">
+        <label class="field-label">Tom de voz das legendas</label>
+        <input type="text" id="profTone" class="field-gap">
+        <label class="field-label">Hashtags padrão</label>
+        <input type="text" id="profTags" class="field-gap">
+        <label class="field-label">Perfil do Instagram (opcional)</label>
+        <input type="text" id="profHandle" class="field-gap" placeholder="@suaigreja">
+        <button type="button" class="primary" id="profSaveBtn">Salvar identidade</button>
+      </details>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">2</span>Adicionar evento</div>
+      <label class="field-label">Nome do evento</label>
+      <input type="text" id="evTitle" class="field-gap" placeholder="ex: Culto Quinta Profética">
+      <div class="row field-gap">
+        <div>
+          <label class="field-label">Data</label>
+          <input type="date" id="evDate">
+        </div>
+        <div>
+          <label class="field-label">Hora (opcional)</label>
+          <input type="time" id="evTime">
+        </div>
+      </div>
+      <label class="field-label">Tema / assunto (opcional, ajuda a IA)</label>
+      <input type="text" id="evTheme" class="field-gap" placeholder="ex: fé, milagres, esperança">
+      <div class="pause-item" style="border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); margin-bottom: 8px;">
+        <label>
+          <input type="checkbox" id="evWeekly">
+          <span>Repete toda semana nesse dia (ex: culto fixo)</span>
+        </label>
+      </div>
+      <button type="button" class="primary" id="evAddBtn">Adicionar ao calendário</button>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">3</span>Próximos eventos e datas</div>
+      <label class="field-label">Mostrar os próximos</label>
+      <div class="row field-gap">
+        <select id="calRange">
+          <option value="14">14 dias</option>
+          <option value="30" selected>30 dias</option>
+          <option value="60">60 dias</option>
+          <option value="120">120 dias</option>
+        </select>
+      </div>
+      <div id="calList"></div>
+      <div class="note">As datas comemorativas (cinza) são calculadas pelo app: Natal, Páscoa, Dia das Mães e outras. Confere se combinam com o calendário da sua igreja. O que você adiciona fica salvo só neste aparelho.</div>
+    </div>
+
+  </div>
+
+  <div id="viewArt" style="display:none;">
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">1</span>Formato e modelo</div>
+      <div class="row field-gap">
+        <div>
+          <label class="field-label">Formato</label>
+          <select id="artFormat">
+            <option value="story" selected>Story / Reels (9:16)</option>
+            <option value="feed">Feed (4:5)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Modelo</label>
+          <select id="artTemplate">
+            <option value="chamada" selected>Chamada (como o culto)</option>
+            <option value="frase">Frase / capa de corte</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label">Nome da igreja (topo)</label>
+      <input type="text" id="artChurch" class="field-gap">
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">2</span>Textos</div>
+      <div id="artFieldsCall">
+        <label class="field-label">Linha pequena em cima (ex: culto)</label>
+        <input type="text" id="artPre" class="field-gap" placeholder="culto">
+        <label class="field-label">Palavra grande (ex: quinta)</label>
+        <input type="text" id="artBig" class="field-gap" placeholder="quinta">
+        <label class="field-label">Linha laranja embaixo (ex: profética)</label>
+        <input type="text" id="artSub" class="field-gap" placeholder="profética">
+      </div>
+      <div id="artFieldsQuote" style="display:none;">
+        <label class="field-label">Frase (use *asteriscos* nas palavras que ficam laranja)</label>
+        <textarea id="artQuote" style="min-height:90px; margin-bottom:12px;" placeholder="Deus não desiste de *você*."></textarea>
+        <label class="field-label">Referência ou autor (opcional)</label>
+        <input type="text" id="artRef" class="field-gap" placeholder="ex: Salmos 23:1">
+      </div>
+      <label class="field-label">Linha de informação embaixo (dia, hora, local)</label>
+      <input type="text" id="artInfo" class="field-gap" placeholder="quinta · 19h30">
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">3</span>Fundo</div>
+      <label class="field-label" style="margin-top:4px;">Estilo do fundo padrão</label>
+      <select id="artBgStyle" class="field-gap">
+        <option value="brasa" selected>Brasa (marrom e laranja)</option>
+        <option value="dourado">Luz dourada</option>
+        <option value="vinho">Vinho</option>
+        <option value="noite">Noite azul</option>
+        <option value="raios">Raios de luz</option>
+        <option value="escuro">Escuro liso</option>
+      </select>
+      <input type="file" id="artPhoto" accept="image/*" class="hidden-input">
+      <div class="art-btn-row">
+        <label for="artPhoto" class="ghost">Foto da galeria</label>
+        <button type="button" class="ghost" id="artFrameBtn">Frame do vídeo</button>
+        <button type="button" class="ghost" id="artDefaultBtn">Fundo padrão</button>
+      </div>
+      <div class="note" style="border-top:none; margin-top:8px; padding-top:0;">"Frame do vídeo" pega o ponto onde o vídeo da aba Novo corte está parado. Boa pra capa de Reels.</div>
+      <label class="field-label" style="margin-top:12px;">Escurecer o fundo</label>
+      <input type="range" id="artDark" min="0" max="0.85" step="0.05" value="0.45">
+      <div class="pause-item" style="margin-top:10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);">
+        <label>
+          <input type="checkbox" id="artBlur" checked>
+          <span>Desfocar a foto (deixa o texto em destaque)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">4</span>Arte pronta</div>
+      <div class="art-wrap"><canvas id="artCanvas" width="1080" height="1920"></canvas></div>
+      <button type="button" class="primary" id="artShareBtn">Compartilhar (abre o Instagram)</button>
+      <button type="button" class="primary" id="artDownloadBtn" style="background: var(--panel-2); color: var(--accent); border: 1px solid var(--accent-dim);">Baixar PNG</button>
+      <div class="note">Se "Compartilhar" não aparecer o Instagram na lista, baixa o PNG e escolhe na galeria. A arte sai em 1080 px de largura, boa pra story e feed.</div>
+    </div>
+
+  </div>
+
 </main>
 
 <footer>cortador-ia · protótipo funcional</footer>
 
 <script>
 function showTab(tab) {
-  const isNew = tab === 'new';
-  document.getElementById('viewNew').style.display = isNew ? 'block' : 'none';
-  document.getElementById('viewHistory').style.display = isNew ? 'none' : 'block';
-  document.getElementById('tabNewBtn').classList.toggle('active', isNew);
-  document.getElementById('tabHistoryBtn').classList.toggle('active', !isNew);
-  if (!isNew) renderHistory();
+  const views = { new: 'viewNew', history: 'viewHistory', calendar: 'viewCalendar', art: 'viewArt' };
+  const btns = { new: 'tabNewBtn', history: 'tabHistoryBtn', calendar: 'tabCalendarBtn', art: 'tabArtBtn' };
+  Object.keys(views).forEach(k => {
+    document.getElementById(views[k]).style.display = (k === tab) ? 'block' : 'none';
+    document.getElementById(btns[k]).classList.toggle('active', k === tab);
+  });
+  if (tab === 'history') renderHistory();
+  if (tab === 'calendar' && window.calRender) window.calRender();
+  if (tab === 'art' && window.artInit) window.artInit();
 }
 
 function saveToHistory(clips) {
@@ -2479,6 +2790,957 @@ function downloadPauseVideo() {
   a.click();
   a.remove();
 }
+</script>
+
+<script>
+// ===== Calendário, sugestão de posts e gerador de artes =====
+(function () {
+'use strict';
+
+var LS_EVENTS = 'cortadorEvents';
+var LS_PROFILE = 'cortadorProfile';
+var LS_POSTS = 'cortadorPosts';
+var ORANGE = '#E73404';
+var CROSS_SRC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQIAAAEfCAYAAACqB8gVAAAlk0lEQVR42u2d6XNc17Xdf8Q8cwYIcZ4kkZIsyZZEO5bsl+fEqUo+5P1B+avyIZWk7JdnP3nQYImUKVEURREECQ4gAYKYCRBAPux1hCMYFNndt4G+jbWqbjXY6G427r1nnT2svfeuhdZWjG1FC9Chx3Yd6aKsAMs6FoFVny6jHmjzKdiWc34A2Av06ujS0SNS6NBrl0QAk8BjHTPAnH42DBNBCdEHnAReB84Ch4H9IoO9wB793K7XL4gEbgFjerwDTOjnGyIGw6gJu+wabInp3wscBF4GzgFvAa9kRND9nM9YEgHcBh4AD4FR4DLwnYhhUsRhGCaCBsSQFv/PgPeA88AxYKCGz1wD7gFfAxeBj0QKV4GnPuWGXYPGQbt2/J8AHwDvAG/KBaiZwIFh4JAsjf0inL2yEB7ZOjBsEWw/dssN+CVwAXgfOFLH/28auCbr4GPgU+AbYNaXwrBFsH0k8JoI4DeyBIbq/H8OyPU4BAwC/YpLfIGzC4aJYMvRA5wGfq3jApEJ2CoclqtwSHGIfcAlIuOw7MtjmAjqj34iE/CeXIL3tpgEEjqAd2URdOs7fI5TjYaJYEswDPwT8M+yBPZu8/c5L+vgmL7Ln0QIzioYJoI64YAW3vvAL7bJEtgMB4mMRZInzwJXfLkME0F94gJvA78iAnZ7GvD7/ZqQMHfIOvi73QTDRFAsTigecIH6pghrwR4ibtEiYmgVGUz58hkmAmoW9Rwn5MIf6JEGr3N4n0g17tbxO7kNhonAoHrp8OuETuC8dtpGRzeRUUhFTeOENPkpUc9gmAiMCq2BlzKXYIhyFUH9VNf+MdApMjARmAiMCjEInNGCOs96/4Ay4Q2iinGF6G8w49SiicCo7JwdA14legrsobxWzQf6+T5Rr/CtL6+JwHhxayD1FThB+Ssk3yZUh9PAPNH3wDARGM85X6m0+FxJXYKN2EvoDJKLsEIEEdd8uU0EBs+sJ3hJFsHZJvq7zsgaGCfSiZcUPzBMBMYm6JVrcJZypAsrwWuEwCg1S52wVWAiMNhUqvsScFTuQSVYAJ6w3pZ8htD+dxDpuw4ix9/PeivzrUYrIYqaI3ojTgPXfdlNBMY/+tKvEqXGL5opuK/F9DXRbPRRRgKrRLquW589KII5RnQ6Ht4GUhgAfi6LABHXqC+9icDg++j6sMznF4kNTAIjRDruCiHYGSEajj7RAl8hRDztRAORIaJW4biI4Fj22M3WEt67hNhoTJaBaxJMBAbRHPSYiODMc147QvQNvCgSGJW/PfUjbcOmMuuhRxbHEVkfbxEy5jNb+Pe+rO98jWifvkQEEw0TwY5Fh8z2U0Qbsv5nvG5ZO/+nRBOQrzJ34Hny3afZJKOEq3r/A7kT00Rtw1alLM8RadL7IqqbvhVMBDsZnfLdT8lU3wwrwF+B/yUSuFJA1H1GxDItV+OOSOFNoichW1C6fEFEdkv/t60CEwE7OWV4XKZ55ya/X5Ur8G86PiuwgGdJcYZZ7coLenxL5vuuOv/tr8gi+JLQGNzyvAQTwU7FQBa024wEPgL+J/DHOlbx3ZOFMaEYxI1sXkI79U0pvkFUWU4RqcUx3xImAnZooPD4M7QDF+UK/JXo+FPPgSIpBjEjV2FOJHChzmRwgKhHeAjcVRzDg1NMBOyk4aUDRNrwMNHhJ8f1zB24sqEHYIcWbtHKvDVZBLOEMKlVVsmv6nwu3hHxjChWcN2qQxPBTkErkS1I8wXZIBT6VLGBL2Wyb9y967lQHhIjzTr1Pfu1a9eTFN8gsgh3RQaeoGQiYKeIiAaJfP5GJeGnign8nYjmt2yyc9cbj4kU5QoRNHxM9BdoraOL8J5I6FsTgYlgJxHBkNyC3uz5m0Rm4CKR59+uFl+LIqEnmRXSqcXaWseuRreBvxFZhCm7CCYCdkDa8KjIIBHBE6Ju4JL85Lkaz3sRrcEmgA8Vo2iTdXKB+hVevSU35JHcIlsGJgKavdpwn0zilK//Vub4rRqbdzytQ0bhS33XPqJe4OU6nZeTRK/Ge7KITAQmgqYngr7MGliQNXC5QTv4LBBj0Huz0ejD1Cdw+LZchI/1aFD+FJnxj+ekh9APJLdgQa7A57IIJhr0u98lApgfAn+uowrwhFyEs7JC2n3blBut/6PFXLABXTKtzwO/0a46QgiH/o8W2nQDf/8ZQv03r+9+nPq1bZshgpYPXYdgi4AmrDbsJ0aC7ZE/f00uQaP6xLs21CfclvXy7/re9cA+ohrynKwnwzGCpsIqkYZLYp0FQtt/s4HnBG4Wr3gE/IFoarKnTgNaUyOVQZGkC5JMBDRbodEAIdaZEBGMlmxg6JTcmH6ij0L6m4rEYaIq85jckVtEBsMwEdAshUZ7CE3/uIhghHXxThmwSKT4PtOC7QR+W7A72E30cXydkF0/buBAquEYQcXkeFC7Z+o9OEoExso4KHSMKJX+C/BdHT7/KJFBeN2xAhMBTVZstJ/IHowQ6cLJEv89y0Tbs78QNRKP6nC+3iQKkoZojulPJgKDzqxr8Gg2F7DMeExUK34kMigaw0S69RQRONzl28gxApqgxqBN8YFRIgC22AR/1yShhegignuvUHzn4/OyoqbcvMQWASWvOOySOT0h//oOkVIsO2aIBiqfEJWTj+owD+ENEcIe30omAkqeNuwSCdwmMgYzTfT3zSpe8KHcBOrQAv11opmL3QMTAWWWF7eICO7XYddsBIwTZdSfENWURSK5HEcUK+jxLeUYQVldg1Utlsc0p1JumQgc7iWKhvqJaH9RG8sJkcE9olDLNQi2CEqHNUI09FDHbJP+jUkk9QVRR0HBYqyXib4F/b6lTARlxFPtmLNNHvVey2YbXi9YMdkjEjjl8mQTQVkxnQ0snW7yv/WRXITLIoMiiSCNh9vnW8oxAkqaYpvZIX/rAhEsHBQZDCtuUASOyz14SZ/5yLeWLQKjcTFPCKa+JDQGqwVXJh4jUonOHpgIDBpffvyljsmCNRmnZB10+zSbCAwaXnr8DZFBGKVYpeEZokx5t0+zicBobCwRasNLRJfmyQKrEl8j6g8GcQbBRGCUggxuEDUIX1Fsr4IzihMM+DSbCAxKIT3+guhoNFnwQJQTuO25icAolYtwWdYBBQ5PPU7UH/T6NJsIjMbHbcUJrhKiqiLQR9Q0nNXPhonAoPEl1mOKE1wt2D04q1iBYSIwKIeu4IpchNkCR6SdIkRGtgqwxNigFDLr67IIRohGIxRQf3CMyCIcovg+CEVvjK06Nm6WrdnjmtbPavaaXdmwmacbhuasbFLctmYiMGjgfgX3WS9IOkgx/QoOy0U4TrR/m9/ikXCtGxZ1B9GIpkPPt+nnVj126rE9e02nHlv0uq5NFvuKzuEKEYBNx3L2+xVgThbXwiaTtlayx+Xn/F3tIpRlE4FBwSXKk0QNwlXt5EMFZQ8O69hTBRG06aZv05F25V3Zwk4LNi3e7mwxp/d0Zp/Xo9+16nPSa3uyz2jPCKNdxy69v0vfIS3uNe32+cJfJMq8c3JY09+/oN8/1cJ/qt8t6PWLOhayn5eympCW7H3Let2aicAo0iqYkotwlhhg0lOA0nCYUBn2VziQtluPvVp86RjYsEjTLt+bvbZXiz895jt8R7YGElG0Z2TSlr0uWQS7NrgSq5vMoMx3/lUt3pXstel3TzLyeCpyeKIFPy2rIXXKmtMxr9dOyHWb0L/bsqrSNROBUXTjklOE2OhEAZ87KNfgqGIR01mLuO5sgfcSQcUBEVCfntudLeo+/bsrM+fT7t2dfU5OHLu2KODeWuNnrmQLf0aLO03aWtDjQ2Jy1biem5clNy3ymKlkOpeJwOBHsgdXZcrfKYgIhhQneF0LfEkLdFCxiD1a3P3ZY3/mr3fr575st6ZJp22lobXDz4ghLOsazcmCeESkftNQntSFe/xF2u6ZCAye08Xorm6qhQLKifeKBJaICc3JEhjOSGAgswSMzS2QliyWsfF6panUt0QCY7qGY7qOk5tZCSYCgxdIJ97XzXSKYroXHdNO1ppF6g0KKf1OZJviChOyEq4BnxOFZV9uzFaYCAw2SbH16N5Yzkzzov8vC4vqi24dB4j28mku5W6R71VZEKsmAmOz9Fy/bp4UZT+nXXzQp6jUOC1r4RDRS/IzHSPAgolgZ+34nVk6LCnjOolZBLt1HNDN0qv3pOlF3sHLj33ABSIG08+6/uCmiYAdNc5tv26CfdnOP8i60OcoEdk/KDfhkchiyKePZprm9RNtBjNENmHKRNC8fn6SzA4QEfnBbJHvESkM6hjWMbBJjYDRnHiVSAvfBq6YCJprnHv/hkU+LH9wSMegFntvJspx16Cdi5eJVnJ9JoJymvhJNbcnW9QD2u2Tuf9StvgPyf93ms7Ike6XLhNBedCR7fJDWuintchT/nhQj/u86L+v+lvMingWWC8OWtqkPJjnqP3IBD1tWf1Dtx5bSyhOagXaTASNdVF6suKXVA3Xky3yoyKAFOA7lZn7HU2+qGeJQqjFrNa/LZPdpoq/JX5Y2TefFfQ8JYp6UsVeKv7ZlVUypgKetez51g2EkGIxe3V9ejIrrTurUmzLjk4dXXp9I1yvNONz2UTAtgf3yG6sVvntaedPY8NO6+ekye9vMt/+CaFcfKzFmxb3op57pJt2KqvKS4t8ZUMvgM0q/pY2eR1Z5d/ziKBtwzVryXoBtGdWQqf+j7bsuY6sYOpAJqHek6VsU25/q4Ozo8BNYNpEsPULP+0U3axX03VlN8sQ0fE3kcARPTbzXIC/EU1Q7mqBd2pBPtYxme3y8yKD2U3q89lg6q81yDXv0rXdlz0OiPT3ZzGdY5nF170FpeZfE9LjORPB1t4Qudk4SKRwjmWL/0hWsz+wQ/z8W8AfdXynBT6wobpuKZPNIgJYpjwl3Qs67mXxhLz/QY/+5tzlO0NE9U/UyVL4juhNeQOYNRFQ9wBfXlK7L6uvHybkuyez4N8Bdma58y3dlCN6boxnF0DRBOPoF3h2b8dBLf4zRLu4cyKEsxRXdj0J/F3nfNSuQf3QIx/woBb4UV3cYyKA/SKF/SUR7axqp57LbuQDBSkOcz+840UbaTQpFohKzxmZ7H+WhfAOIQ3+QPdNrfGYS3LHriTSNRFQSLFOb+bj785y+YOZdPeoiKDRd/2VrMvNtI6ZzC9PqbgzwH8rYJdKsZJU5LS0wztD5RZD6i3wSNejQ4SwrwZC/xL4E/AJoSp0GXIBO9n+zKdPHXpPaPEnKW9qudXI3XTmiSYWt7MuN3eJzjaPs1RcHnx7lyhGernG/3sgy4aMNYn5T8H9IK5lbdOXgP9eJcl8AvwB+L0sghkTQfU+/0DWXusVLfoU8T2pfw+VwEedlq/4gEjLpW42IzJP72RWwfKGNGeygm7Id91VIxG8JEL92rfYM+Mo13XfHQJ+RWgYKrHyPhMJ/FHxgRk3JqkcKdd7NLMATgFvE5H+7gYX9TzKWlXd1b9vaSFPZIKdOS38xR8JaCVSuEfkoO9t0levUnI95iGpL0QGN2WtPaiACNaAfwf+H/C7zUjARMCPFvH0yJ8/qBv1WHbDHsy68dKgSrxHumHuaoe/JSK4L0vgjp6br8FkHdPnDNf4fY+YCHjRQN/cj5D0ZrgIfChL4LNMsGUi+BGfP5XrHslyuSe06A+JAHoaNMB3R8dNLfhbIoGJTJGXgn1p4MZyjWSTylh/Ru1tzodMBLzIZOmeF6yPuC8S+KuI4PKzSGCnE0F7NrZqn3b/I1r0Z0QEJxt0cGeK7D+Qbz+RRZhvbiCB6Q3Ku6KwqP/7fgEdjjtFsr26LsvsrA1o7QVf15+pUX8MXxMpwotEw9LLROAXE8EPJb6dOqFHsyh/Gt19ighedTfYd5/NdvsH8u+vykdfyFJ8c5kct54S2+nM7Zgu4HztydKIU+yslCEvmKbO5ck8IxD8N+BjkcA1bQoTHnDC9wKfAQVYUunoESL1dXJD1L+lwRb/hEzwFNG/KSK4SUwVfrjNcYhxIpA1VEAaMaVcdxIRVOI+vUwUoA09IyD8qVyBT7VJjOtcru10Ikg146mE95QsgKMigjP6XUcDzRy8k0XkRzMrYDzz9Rez6ju2ORsxoUcKEBYNykW7s8OFRRvRT0iN/wPw3ob7dYVQCH5GCIW+0IbxkB+OZt9xRJDqw/fpOKTd/rjY9EQWnGppkF1/JjOzR2T2JxIYz3z9NRpPiPSIyEIs11ga3atrcjhLaxqxRl8hArJvbRg9Nyn//1Mdl3T/zO/kIahtmf79pI5XtesfEyH0NZB2f0wX8YZIIEX878r0n8kaaKw26DlfFJE90E05VCOBJzFWt9f/9zgB/JyQFp/Nnn9ACIRyV2Ci2kBrW8kDf7u1uPsJuW/S9b+q3f+MntvVAAt/SiZ/2t1vZkQwrt+NV2LO0RiBrtQvYKpGImgRkQ9XMDadJs9qnWK94OjlTL8xSgQDkzbg21rjKm0lH9ZwXiyZCnpOZVmARujg81A7/w0d32YinMcbGmw8pbwil5nnTdt9QRwQoXeZBzgD/Eei4vAXmaT7CpEZuESUKd8tIt3aVsLI/4BMx9Niy0QEh4kAIA0QQBvPIv03dXzHurpvvolu2HlZM/eIwFVrjUM8TQSxof1E9/dp1isR/yRX4Aui9mCWAv3qMmA/keJLDRrO6ASd1vOt22z238l2/usy3e6zLufNNfzLTSh7TWS3VKN/36edr2uHWwK/yja5Fi3+yyKCa3IDZik4wNbIWv+9MhcP6wS9RkRQTzdAhd+Ubv6k2R9hPc8/JqtgYQfcuIsyT1O/we6Cqjt3msKwW27ted3ju7WRjCsecFFuwUy9Iu00YKnvsNjwVdZbNZ3cZsXffHbDT8jU/0qLPzXySHn+BXZWV53HWX/BvTV+Xmc2jWlqhwys6dNG967cgs7s/vpWFuYEdYwjNRIRJP/wyCYkcHobzf4HYuZRmf5ptx8lUjb3d9jOtRFPRX6p3fiRAkq+B3aAwrBFZHcwq3MZkFV1Ry7A57Iw2YrcOw0QBExm/xuZ3j/V/W+H/z8tc/+WGDmZ/XdEAmnXn8WACJA+LGjh9mYTm+79WMVcyZFk7mk0XSdRLDSp++7+VnZrattmn+iYSOCcSOBN7f5922TiTmxQ992QiXYnS/kte91vahUkMqg1czAgyzBlDxabsPAtTT7qyOo2prMK0ofbocZjG2qqD8sC+LlI4LAsgENsvSDmdqbtv5Yt/rvZlJ2FBpT3NhrmdK6ma4wT9GVE0N6kkuH27Jwt6Z6b17/ntutLbaULcEg7/mtEnvSC/t3J1hf33Gd9wMPdLAaQZL4LXtsVE8GUyHNvjcHi/fqMTprPGkh9H9cyC3N6u2XkbVvUbOGQXIALRJ+/N4lUSd8W7vz3tdMnC+AG0dr5HpELn81q+W3+U1VZcrKgTlB7wHBPExLBRld0qYJMQEs9yaKtTum/Dvl3nURE9BWicuqCLIEDW1jZ9zDz+a/r8VbWtvup13BhcYIJiqkaTGPeu5qwCcma4ijLFd57q2WzCJ6K0U8Cr7MeBHy1gCaXL8q0Y5mpfyOzBB4S6cB5mkvm2yhEMCkiWKux0GufLIKOJj1PNJrV2VaHasCkAjxPCCTeJNKBbIHS73a2+EdEAGMy/ye9+Osed0kWwVyNbl/qzdfVpK3JlhsxglkUCRyW+f8zuQDniWKgli3q13+TEPhcZ73Lz2I2Otsdb6i7+GqS0FnM1kgEPVndQUsD92OgmVIZRYz9OqyF/56Od6lf6mdWBHBXO/7IBlfgdkGtswwqLj6aLsjyahEZtMs9WPTpbVwiaCdUgOeyNkpv1TEOsEbUX18hFFjXtPvflSk664j/tpu8qZPyfEEa/E7P3mhcIkhWwFlCEPRTkcFZnt1mmRrTUne16C+LCK5kLoDNRhomCDYvMpgvSILbLzKwlLsBieAs0TElHWfqNP3nYda7/ytZA6mj72MLfhrSIpjPui5RkJagHzcybSgiaCdSgO8Cv5U1cJz6FPyMyPy/skkppqW+NHTmYFGuWq01B/2sj/hywLABiKBNrsA54J9FAO+KrSm43j+NavqCUP2lxf9EN5hJoPGtgqVsvmJPjYHobn2GA4bbSARJF3BMJPAO8GsiINhecBZgTCRwkRjbfIVQ/834ElHWib0zNRJBp4ggzUM0EWwTEewnmoK8A/xnPR4qWANwRTv/Nzq+JgKADg6V2z14XEAVXTsRfO5vUoVhKYhgfzZi6ZfA+wW6Aqta8JeJDixXMv2/8/80RQ/DmQKsufasa3W7T+vWE0EarPA+8C+ERqC1oFHeV0UAn+jxZtbk0/JfmqYKMWUPKGBC8oDbm28PEZwkJMK/IEqGiyCBu9mgxi8UCxiVCWnQdFLjNJ59ldok5gNNXHzUsESwSyTwLvCfRATtBVQCfgN8JCvgM0IR6CBgc1sEcwXFeQZsEWw9EQzLEvgNUS9woEY34LZI4BIxoOESoQcw2BFS43ndBy01agkcLNxCIugmmof8C6EVqIUE7mnR/10uwDesd2U1mh8rWc3BWgEy44EGGV/f9ESQJqy8SQQGayGB72T+/1mxgKuERsBCIHZUzUFq9b5U426exp/ZItgCIhiSK/Bzosd6tfgK+FfgQ2Ja64jbgO1YIpgRGTwtoO1dJ9s/1n5HEMEA0UvgXA3jxL4QAfyeCAqO+dSyk4OFKYVYa31AqwOFW0cEPbIEjlSZKvoE+L9yBz7BlWI4fci8rIEiukK1sr3TrncEWogU4R6q60X/OTGq2SRgsKHeYJZiYkMdukfdoKTORNBGBGV2VSES+gPwOyJDYBIwyArJ5gqyCJL72u3TWl8igNCHr1aYK74CfEykCh0TMDaLExQRLO7MgoZGHYlgjqj4u1XB+5Jc+Cu91zA2xglWdFCQVWDXoM5EMEUo/r7hxQpFVgiZ8DfEsBDD+LEmJUWQgAVFW0AEt1lvCDL6Au+ZkRVwt0DGN2g6deFTImhIAS3znTmg/unDee3uuwlddxvRm5DnpHQ6XCduvEA5MgWlD3dtMlzXKLjW4DsiYJjaTLUQ3Yl4Ro34caKF2Wc+hcaPxAmKaC/WLiJwjGCLqg/vEFqAVT3/EDhNSJA34oTI4KBcC0uJjc3iA/MFdDNOMYJEBh5gswWNScbE4uNEavAVQn78mkghXdDD+t1JvfaBOwwZm5DBE6LmoK/GOFZH5h4YW9ShaIKYXzdKTBMa0fGqFv4eXeQ+YtjJNCFTvo0bjhj8QF2YhtD2FRAjcLBwG5qXrslVmJGV8BnRuOSUjqOEwOOsHneLtUdw+zFj/R5aLHAiVVLBeqr1Ngw4Sd1ob2qhvyQX4axiB7t1YVayC2UYySIoYihtihE4W9AgI8+WMjfhEhEo3K/fjcudsGtgkGkJFgvYwVcLmNxt1Gks+kMd3bIUFsT8Zm0jJ4InBRCB4wMNTARkXYo9ldh4Voxgzek+SlV9aBjUoWVZEcFCy9hNBAblH302V+A96tHoJgKD8kmMlwtQnT51jMBEYBiGicAwvg9o2yowERiGYSIwdjpaLSoyERiGYSIwDMNEYBiGicAwWFcXuhOWicAwDBOBwQ6uWVih2IEphonAMAwTgVFmy8AwERiGYSIwyohdBdxjq1n3K1sFJgKD8smCe4CuAj7LnbBMBAblrhwsYj7mMm55ZiIwSusWtBJzL2olgTUidejmuCYCo4TWQCfR5ZoaVYXL1hCYCIzyxgg6CigdTm6B+xWaCIwSooMIFrYXEChcskVgIjDKGyPoJIbg1II51mXGhonAKBkSCXTXqCFYzCZpGSYCo4Qxgm5q0xGksepPPQXZRGBQ2qxBV40WwRIwq0cHC00ERomJoLVGi2BBj4aJwCgh2guQFy9SzERlw0RgbHOMgBpdgyUXG5kIDEqdPmwroPLQRGAiMJrAPaBGefGKicBEYFBqVWGt8wqniayBi41MBEYJMSAiWKsxPjAGTNgiMBEY5UQX0Kc4QbWYBR4Bk1hebCIwKGsfglqDhatE6nDRRGAiMChl2rBLcYJdNXYtfqw4gesMTARGCe+pTpFBLRbBGjAjInC/QhOBQTmlxX3Ulj5cEglM2SIwERiUUjvQS6gKO2rsQzCpw0RgIjBK2quwpwAieCz3wDARGJQva9BbQJuyGZGBYSIwSmoR9NRoEawpPmAiMBEYJSaC1KKsWotgihATmQhMBEbJLYKuGnQEj50tMBEYlL7gKJFBtZiUa+CGJCYCo8QoKmPgPoUmAoPySoxbaogPrBIFR09MBCYCg1ILinYDe6i+T+ED4D4uNjIRGKV2C44Dh6t8/yPgG2DU3YtNBEZ50Qvsp/px6DOyCMZx1sBEYFDWjEGtVYdzihEsK05gmAiMkqGfqDrsrrFP4bwsA/cqNBEYlK/GoJvoV9hL9aXHU0Tq0PEBE4FBORWFA0TGoL8GayBJix0fMBEYlDNtuE9HVw2KwklZBIaJwCgpEfQRGYOuGlKHE3YLTARGuYlgv1yDWiyCCZwtMBEYlHmWwUEd1VQdLgP3RARuVmoiMCivonCfrIJqrYGHIgLXGJgIjJKiGxgSGVBlM5JxkYFdAxOBQXnFRPuAAzUSwRQWEpkIDMoqJuoSGXRXWXqcMgazuOrQRGCUEp0ZEVSDedbHm804RmAiMChtxeEA1fcgGAfuEAFDk4CJwCgp9hCBwoNVvv860YNg3KfSRGBQ2tLjvUSgcKDK+MBtQkPg9uUmAqPEbsFBQj9QTR+CJ4oLODZgIjBKjAGiLdkg0biUKisOH+NsgYnAKDURvAQcqfL9qS3ZIxOBicCg1ANPD1Nds9K1LGMwZdfARGBQ2hkG3XILhqhOTXhXZDDp02kiMMp7//QQsuL2Kt2CMUJRaFmxicCgvIVGfUT6sBrcIVKH7khkIjBKjD6iEUlvlfqBMbkGJgITgUF5hURDwKEqC40mRQS3cWsyE4FBmcuOjxJpw2pqDO4BN4lAoeMDJgKjxPGBU8BpKh9vtiISuEkECg0TgUF5pcVHqxQSjcsiGHd8wERgUPpmpYdFBpVigsgY2BowERiUW1E4CAxXGSi8LSKY9qk0ERjlxTHgpMigUiwANxQfcLbARGBQ3kEmwyKD3VQnK75HqAqXfDpNBEZ5ieAlxQb21RAonMSDTk0EBmXOFhzT0VGFWzBKzC6YxvoBE4FRWuxVfOBkFe+9RfQnvIPThiYCo9TYJ2ugGv3AjUxNaLfARGCUFLsJ7cAwlbclmxcJ3LA1YCIwKLV24CVZAwer7D0wCoxYP2AiMMqLNuAEcIbqiozuZIFCuwUmAoPyNik9SRQaVTrabJYoOb5DNCk1TARGSXFA1sBJKm9LNqrjgWIFhonAoJxNSI6IBA5X0YnoJnANFxmZCIymIIGjRHuySmMDV4Bv7RaYCAxK3YkoZQsOUZ2k+LpcA7sFJgKD8vYdGBQJ7K2yyGjMk45NBAalFxGdJgKFPRW+936mJJzyqTQRGJS20nAIeB04V8X7v9HhKUYmAqPE2E8ECs9UER+YJgKE10wEJgKD0nciOk0EC6mi0vAaESS0W2AiMEoeG3iligGn00RNwXdEoNCSYhOBUVIcAt5QfKC7CiXhFdZ7DxgmAqOk1sAZIkB4oor3XweuEnMNDROBQTnLjU+IBM5SuZLwiVyCb4liI8NEYFDODkRn5BYcr+L9d4kg4Qgw59NpIjAobZXhG7IIKrUG1oCvRQT3gac+nSYCg1IWGB0VCVTTnPQKcJnIFCz4dJoIDEqrGzhPpA0PVPjeZeBz4BNiboFhIjAoZyuy14h0YTWxgVFZA1dwubGJwCgtzgE/01GpNTCTkcCIT6WJwKC04qFzwE+Bl6muuCiRwIxPp4nAKB96iIak5+UaVJopuAd8SWQLPK/ARGCUFAcVF3irytjATeDvwFe4+YiJwCgluok04c/lFuyi8sYj1xQf+Bq3IjMRGJQxS3AGeBt4k9APUKF46KosgRuODZgIjHJiUJbArwklYaX4DvhMbsH4M2oWDBOB0cDoI/oMvCuXoNKBJZPARRHBV/yjbmCXiaB85qHBjisxPidr4J0qXAKAS8BfgE9lGWzmNqz5VNsiMGjY4OArIoFf6GeqCBBe1DHiU2qLwCgfThJpwv8CXKDy9uRTwF+JeoIruLDIFoFROhwh5MMXiExBpcNKloiioo8UF3D3IROBUTIcBt4jMgS/pPJmpGuKC3wIfEwUGDkGYCIwKNdsgreB92UNVBMX+JwIDv7N1YWOERiUspjoHeC/Ah8QUuJK8S3wO+CPIgG7BCYCo0Q4IRL4oAYSuK2YwF9kFdy1S2AiMCjNvMJXiRThb0UGJ6r4nAfAvwK/J1KFnk9gIjAoRxvyPUT9wC8JncD7VcwshKgo/AT4gx7HfHpNBAal6CkwTCgG3wF+RdQPHKjisy4D/xv4U9aI1CPLTARGA1+7fqKfwDCRDfgp8BM9dlb4eStEg5E/yR34nFARGiYCowHN/27FAYaIrsOvEunB14g2Y3upzhW4SKgG/0YUE034dJsIjMYz/fcSmoDdxDSiIZHAyyKBE1V87j2i3+CXIoLPiXShdQImAqPBsJeQB5/Wwj+jfw8TPQX2V1FGvKCF/28igTuKBdxm8y5DLUCrYwUmAoNtVX92Kx6wX8ewrIIOLeqn+rl1w3tXs89YBaa16K+KCP5AtBqb5vkDSz2+zERgbCMWiEYgt3W9ZrWYdxMBPp4xdWiVdfFPuxbyFCEK+oboI3CbF2sxturLYCIwthfzROBuVSRwV+5Cixb8RjJY2fB8K5FBWNKiHxeRuPW48T12LbS2+ixQqiGlnTpWgEU936vfrWrnT0TQKmsgEf6cyMQyYeMH+P/Cq3Lna86x5gAAAABJRU5ErkJggg==';
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function lsGet(k, def) {
+  try {
+    var v = JSON.parse(localStorage.getItem(k) || 'null');
+    return v == null ? def : v;
+  } catch (e) { return def; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); }
+  catch (e) { alert('Não consegui salvar. A memória do navegador pode estar cheia.'); }
+}
+function slug(s) {
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+// ---------- datas ----------
+function pad2(n) { return String(n).padStart(2, '0'); }
+function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseYmd(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function nthWeekday(y, m, wd, n) {
+  var first = new Date(y, m, 1);
+  var off = (wd - first.getDay() + 7) % 7;
+  return new Date(y, m, 1 + off + 7 * (n - 1));
+}
+function easter(y) {
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  var mo = Math.floor((h + l - 7 * m + 114) / 31);
+  var da = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mo - 1, da);
+}
+function fixedDates(y) {
+  var e = easter(y);
+  return [
+    { date: new Date(y, 0, 1), title: 'Ano Novo', theme: 'novo começo, gratidão, entregar o ano nas mãos de Deus' },
+    { date: new Date(y, 2, 8), title: 'Dia Internacional da Mulher', theme: 'honra e valorização das mulheres da igreja' },
+    { date: addDays(e, -7), title: 'Domingo de Ramos', theme: 'a entrada de Jesus em Jerusalém, Jesus Rei' },
+    { date: addDays(e, -2), title: 'Sexta-feira da Paixão', theme: 'a cruz, o sacrifício de Cristo, o amor de Deus' },
+    { date: e, title: 'Páscoa', theme: 'ressurreição, esperança, vitória sobre a morte' },
+    { date: nthWeekday(y, 4, 0, 2), title: 'Dia das Mães', theme: 'gratidão e homenagem às mães' },
+    { date: addDays(e, 49), title: 'Pentecostes', theme: 'o Espírito Santo, poder para testemunhar, a igreja' },
+    { date: new Date(y, 5, 12), title: 'Dia dos Namorados', theme: 'amor, relacionamentos e namoro com propósito' },
+    { date: new Date(y, 6, 26), title: 'Dia dos Avós', theme: 'honra, sabedoria e legado da fé' },
+    { date: nthWeekday(y, 7, 0, 2), title: 'Dia dos Pais', theme: 'gratidão e homenagem aos pais, o Pai celestial' },
+    { date: new Date(y, 9, 12), title: 'Dia das Crianças', theme: 'infância, ensinar a criança no caminho do Senhor' },
+    { date: new Date(y, 9, 15), title: 'Dia do Professor', theme: 'honra aos professores e à equipe da Escola Bíblica' },
+    { date: new Date(y, 9, 31), title: 'Dia da Reforma Protestante', theme: 'só a Escritura, só a graça, só a fé' },
+    { date: new Date(y, 10, 22), title: 'Dia do Músico', theme: 'o ministério de louvor, adoração com excelência' },
+    { date: nthWeekday(y, 10, 4, 4), title: 'Dia de Ação de Graças', theme: 'gratidão a Deus por tudo que recebemos' },
+    { date: nthWeekday(y, 11, 0, 2), title: 'Dia da Bíblia', theme: 'a Palavra de Deus, ler e viver a Bíblia' },
+    { date: new Date(y, 11, 24), title: 'Véspera de Natal', theme: 'expectativa, preparação do coração, família' },
+    { date: new Date(y, 11, 25), title: 'Natal', theme: 'o nascimento de Jesus, Emanuel, esperança' },
+    { date: new Date(y, 11, 31), title: 'Culto de Ano Novo (31/12)', theme: 'gratidão pelo ano que passou, entregar o novo ano a Deus' }
+  ];
+}
+var WD_SHORT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+var WD_LONG = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+function fmtTime(t) {
+  if (!t) return '';
+  var p = t.split(':');
+  return p[1] === '00' ? (parseInt(p[0], 10) + 'h') : (parseInt(p[0], 10) + 'h' + p[1]);
+}
+function fmtShort(d, time) {
+  return WD_SHORT[d.getDay()] + ' ' + pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + (time ? ' · ' + fmtTime(time) : '');
+}
+function fmtLong(d) {
+  return WD_LONG[d.getDay()] + ', ' + d.getDate() + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+}
+function relLabel(d) {
+  var t = new Date(); t.setHours(0, 0, 0, 0);
+  var diff = Math.round((d - t) / 86400000);
+  if (diff === 0) return 'hoje';
+  if (diff === 1) return 'amanhã';
+  if (diff < 7) return 'em ' + diff + ' dias';
+  return '';
+}
+
+// ---------- identidade ----------
+var PROFILE_DEFAULT = {
+  name: 'Batista Central Nova Lima',
+  place: 'Nova Lima, MG',
+  tone: 'acolhedor, bíblico, próximo das pessoas, linguagem simples e esperançosa',
+  hashtags: '#BatistaCentral #NovaLima #IgrejaBatista',
+  handle: ''
+};
+function getProfile() { return Object.assign({}, PROFILE_DEFAULT, lsGet(LS_PROFILE, {})); }
+function loadProfileForm() {
+  var p = getProfile();
+  $('profName').value = p.name;
+  $('profPlace').value = p.place;
+  $('profTone').value = p.tone;
+  $('profTags').value = p.hashtags;
+  $('profHandle').value = p.handle;
+}
+function saveProfile() {
+  lsSet(LS_PROFILE, {
+    name: $('profName').value.trim() || PROFILE_DEFAULT.name,
+    place: $('profPlace').value.trim(),
+    tone: $('profTone').value.trim() || PROFILE_DEFAULT.tone,
+    hashtags: $('profTags').value.trim(),
+    handle: $('profHandle').value.trim()
+  });
+  var b = $('profSaveBtn');
+  var o = b.textContent;
+  b.textContent = '✓ Salvo';
+  setTimeout(function () { b.textContent = o; }, 1800);
+  if ($('artChurch')) $('artChurch').value = getProfile().name;
+}
+
+// ---------- eventos ----------
+function getEvents() { return lsGet(LS_EVENTS, []); }
+function addEvent() {
+  var title = $('evTitle').value.trim();
+  var date = $('evDate').value;
+  if (!title || !date) { alert('Preenche o nome e a data do evento.'); return; }
+  var evs = getEvents();
+  evs.push({
+    id: 'e' + Date.now().toString(36),
+    title: title,
+    date: date,
+    time: $('evTime').value,
+    theme: $('evTheme').value.trim(),
+    weekly: $('evWeekly').checked
+  });
+  lsSet(LS_EVENTS, evs);
+  $('evTitle').value = '';
+  $('evTheme').value = '';
+  $('evTime').value = '';
+  $('evWeekly').checked = false;
+  calRender();
+}
+
+var calItems = [];
+var openKey = null;
+
+function mkItem(kind, ev, d) {
+  return { kind: kind, id: ev.id, key: ev.id + '|' + ymd(d), date: d, title: ev.title, theme: ev.theme || '', time: ev.time || '' };
+}
+function buildItems(days) {
+  var from = new Date(); from.setHours(0, 0, 0, 0);
+  var to = addDays(from, days);
+  var items = [];
+  getEvents().forEach(function (ev) {
+    var d0 = parseYmd(ev.date);
+    if (ev.weekly) {
+      var d = new Date(d0);
+      if (d < from) {
+        var diff = Math.round((from - d0) / 86400000);
+        d = addDays(d0, Math.ceil(diff / 7) * 7);
+      }
+      for (; d <= to; d = addDays(d, 7)) items.push(mkItem('weekly', ev, d));
+    } else if (d0 >= from && d0 <= to) {
+      items.push(mkItem('event', ev, d0));
+    }
+  });
+  [from.getFullYear(), from.getFullYear() + 1].forEach(function (y) {
+    fixedDates(y).forEach(function (f) {
+      if (f.date >= from && f.date <= to) {
+        items.push({ kind: 'fixed', id: null, key: 'f_' + slug(f.title) + '|' + ymd(f.date), date: f.date, title: f.title, theme: f.theme, time: '' });
+      }
+    });
+  });
+  items.sort(function (a, b) { return (a.date - b.date) || (a.time || '').localeCompare(b.time || ''); });
+  return items;
+}
+
+function calRender() {
+  var box = $('calList');
+  if (!box) return;
+  weekRender();
+  var days = parseInt($('calRange').value, 10) || 30;
+  var items = buildItems(days);
+  calItems = items;
+  var posts = lsGet(LS_POSTS, {});
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">Nada nos próximos ' + days + ' dias. Adiciona um evento acima.</div>';
+    return;
+  }
+  box.innerHTML = items.map(function (it, i) {
+    var rec = posts[it.key];
+    var rel = relLabel(it.date);
+    var badges = '';
+    if (it.kind === 'weekly') badges += '<span class="badge">toda semana</span>';
+    if (it.kind === 'fixed') badges += '<span class="badge">data comemorativa</span>';
+    if (rec && rec.done) badges += '<span class="badge ok">✓ postado</span>';
+    return '<div class="cal-item ' + (it.kind === 'fixed' ? 'is-fixed' : '') + ' ' + (rec && rec.done ? 'is-done' : '') + '" data-i="' + i + '">' +
+      '<div class="cal-date">' + esc(fmtShort(it.date, it.time)) + (rel ? ' · ' + rel : '') + '</div>' +
+      '<div class="cal-title">' + esc(it.title) + badges + '</div>' +
+      (it.theme ? '<div class="cal-theme">' + esc(it.theme) + '</div>' : '') +
+      '<div class="cal-actions">' +
+        '<button type="button" class="cut-btn" data-act="gen">' + (rec ? 'Gerar de novo' : 'Gerar post') + '</button>' +
+        (it.id ? '<button type="button" class="used-btn" data-act="del">Apagar</button>' : '') +
+      '</div>' +
+      (rec ? renderPost(rec, it) : '') +
+    '</div>';
+  }).join('');
+}
+
+function renderPost(rec, it) {
+  var d = rec.data;
+  var isOpen = openKey === it.key ? ' open' : '';
+  var h = '<details class="post-details"' + isOpen + '><summary>Ver sugestão de post</summary>';
+
+  h += '<div class="post-block"><div class="post-label"><span>Quando postar</span></div>' +
+       '<div class="post-text">' + esc(d.melhor_dia_hora || '—') + (d.formato_principal ? '\nMelhor formato: ' + esc(d.formato_principal) : '') + '</div></div>';
+
+  h += '<div class="post-block"><div class="post-label"><span>Legenda do story</span><button type="button" class="copy-btn" data-act="copy" data-field="story">copiar</button></div>' +
+       '<div class="post-text">' + esc(d.legenda_story) + '</div></div>';
+
+  h += '<div class="post-block"><div class="post-label"><span>Legenda do feed / Reels</span><button type="button" class="copy-btn" data-act="copy" data-field="feed">copiar com hashtags</button></div>' +
+       '<div class="post-text">' + esc(d.legenda_feed) + '\n\n' + esc(d.hashtags) + '</div></div>';
+
+  h += '<div class="post-block"><div class="post-label"><span>Ideia de arte</span></div>' +
+       '<div class="post-text">' + esc(d.ideia_arte) + '</div></div>';
+
+  if (d.sequencia_stories && d.sequencia_stories.length) {
+    h += '<div class="post-block"><div class="post-label"><span>Sequência de stories</span></div><div class="post-text"><ol class="post-list">' +
+         d.sequencia_stories.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div></div>';
+  }
+  if (d.referencia_biblica) {
+    h += '<div class="post-block"><div class="post-label"><span>Referência bíblica sugerida</span></div>' +
+         '<div class="post-text">' + esc(d.referencia_biblica) + '\n(confere o texto na Bíblia antes de publicar)</div></div>';
+  }
+  if (rec.clip) {
+    h += '<div class="post-block"><div class="post-label"><span>Corte que combina</span></div>' +
+         '<div class="post-text">' + esc(rec.clip.title) + '\n' + esc(rec.clip.start) + ' — ' + esc(rec.clip.end) + ' · ' + esc(rec.clip.video) + '</div></div>';
+  }
+  h += '<div class="post-actions">' +
+       '<button type="button" class="solid" data-act="art">Criar arte com isso</button>' +
+       '<button type="button" data-act="done">' + (rec.done ? 'Desmarcar postado' : 'Marcar como postado') + '</button>' +
+       '</div></details>';
+  return h;
+}
+
+function availableClips() {
+  var hist = lsGet('cortadorHistory', []);
+  var out = [];
+  var seen = {};
+  hist.forEach(function (h) {
+    (h.clips || []).forEach(function (c) {
+      if (c.used) return;
+      var k = (h.videoName || '') + '|' + c.title;
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push({ video: h.videoName || 'vídeo', title: c.title, start: c.start, end: c.end, reason: c.reason || '' });
+    });
+  });
+  return out.slice(0, 25);
+}
+
+function buildPostPrompt(it, clips) {
+  var p = getProfile();
+  var tipo = it.kind === 'fixed' ? 'data comemorativa' : (it.kind === 'weekly' ? 'evento semanal da igreja' : 'evento da igreja');
+  var clipsTxt = clips.length
+    ? 'CORTES DE CULTOS JÁ DISPONÍVEIS (ainda não usados):\n' + clips.map(function (c, i) {
+        return (i + 1) + '. [' + c.video + '] ' + c.title + (c.reason ? ' — ' + c.reason : '');
+      }).join('\n') + '\n'
+    : 'CORTES DE CULTOS: nenhum disponível.\n';
+  return 'Você é o social media de uma igreja batista no Brasil. Escreva tudo em português do Brasil.\n\n' +
+    'IGREJA: ' + p.name + (p.place ? ' (' + p.place + ')' : '') + '\n' +
+    'TOM DE VOZ: ' + p.tone + '\n' +
+    'HASHTAGS PADRÃO: ' + p.hashtags + '\n' +
+    (p.handle ? 'PERFIL DO INSTAGRAM: ' + p.handle + '\n' : '') +
+    '\nPUBLICAÇÃO PARA:\n' +
+    '- Evento ou data: ' + it.title + '\n' +
+    '- Data: ' + fmtLong(it.date) + (it.time ? ' às ' + fmtTime(it.time) : '') + '\n' +
+    '- Tipo: ' + tipo + '\n' +
+    '- Tema ou assunto: ' + (it.theme || '(não informado, sugira um enfoque coerente com o título)') + '\n\n' +
+    clipsTxt + '\n' +
+    'REGRAS:\n' +
+    '- Use só os dados acima. Não invente endereço, horário, telefone, nome de pregador ou convidado.\n' +
+    '- Não escreva versículos por extenso. Sugira só a referência (livro capítulo:versículo).\n' +
+    '- Emojis com moderação. Nada de promessas exageradas.\n' +
+    '- "corte_sugerido" é o número da lista de cortes, só se o tema combinar de verdade. Senão, null.\n' +
+    '- "arte_linhas": "antes" é uma palavra curta (ex: culto), "destaque" é UMA palavra de 4 a 10 letras em minúsculas (ex: quinta), "depois" é uma palavra ou expressão curta (ex: profética). Juntas formam o título da arte.\n\n' +
+    'Responda APENAS com um JSON válido, sem texto antes ou depois, neste formato exato:\n' +
+    '{\n' +
+    '  "legenda_story": "até 120 caracteres, chamada curta",\n' +
+    '  "legenda_feed": "3 a 6 linhas, com convite claro no final",\n' +
+    '  "hashtags": "5 a 8 hashtags separadas por espaço, incluindo as padrão",\n' +
+    '  "ideia_arte": "descrição objetiva da arte: cores, elementos e composição, sem pessoas reais",\n' +
+    '  "formato_principal": "story, feed ou reels",\n' +
+    '  "arte_linhas": {"antes": "", "destaque": "", "depois": ""},\n' +
+    '  "referencia_biblica": "Livro cap:vers",\n' +
+    '  "melhor_dia_hora": "ex: terça às 19h, dois dias antes",\n' +
+    '  "sequencia_stories": ["ideia do story 1", "ideia do story 2", "ideia do story 3"],\n' +
+    '  "corte_sugerido": null\n' +
+    '}';
+}
+
+function normalizePost(x) {
+  x = x || {};
+  var tags = x.hashtags;
+  if (Array.isArray(tags)) tags = tags.join(' ');
+  var seq = Array.isArray(x.sequencia_stories) ? x.sequencia_stories.map(String) : [];
+  var l = x.arte_linhas || {};
+  var cs = parseInt(x.corte_sugerido, 10);
+  return {
+    legenda_story: String(x.legenda_story || ''),
+    legenda_feed: String(x.legenda_feed || ''),
+    hashtags: String(tags || ''),
+    ideia_arte: String(x.ideia_arte || ''),
+    formato_principal: String(x.formato_principal || ''),
+    arte_linhas: { antes: String(l.antes || ''), destaque: String(l.destaque || ''), depois: String(l.depois || '') },
+    referencia_biblica: String(x.referencia_biblica || ''),
+    melhor_dia_hora: String(x.melhor_dia_hora || ''),
+    sequencia_stories: seq,
+    corte_sugerido: isNaN(cs) ? null : cs
+  };
+}
+
+function genPostCore(it) {
+  if (typeof window.callAI !== 'function') return Promise.reject(new Error('Função de IA não encontrada. Recarrega o app.'));
+  var clips = availableClips();
+  return window.callAI(buildPostPrompt(it, clips)).then(function (parsed) {
+    var data = normalizePost(parsed);
+    var clip = null;
+    if (data.corte_sugerido && clips[data.corte_sugerido - 1]) clip = clips[data.corte_sugerido - 1];
+    var posts = lsGet(LS_POSTS, {});
+    posts[it.key] = { data: data, clip: clip, at: Date.now(), done: false };
+    lsSet(LS_POSTS, posts);
+    return posts[it.key];
+  });
+}
+
+function genPost(i, btn) {
+  var it = calItems[i];
+  if (!it) return;
+  var orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Pensando...';
+  genPostCore(it).then(function () {
+    openKey = it.key;
+    calRender();
+  }).catch(function (err) {
+    console.error(err);
+    alert('Não consegui gerar o post: ' + err.message);
+    btn.disabled = false;
+    btn.textContent = orig;
+  });
+}
+
+// ---------- painel "Sugestões da semana" ----------
+var weekBusy = false;
+function weekItems() { return buildItems(7); }
+
+function weekRender() {
+  var box = $('weekList');
+  if (!box) return;
+  var items = weekItems();
+  var posts = lsGet(LS_POSTS, {});
+  var missing = items.filter(function (it) { return !posts[it.key]; });
+  var ready = items.length - missing.length;
+  var done = items.filter(function (it) { return posts[it.key] && posts[it.key].done; }).length;
+
+  if (!items.length) {
+    $('weekSummary').textContent = 'Nada marcado nos próximos 7 dias. Adiciona o culto fixo da semana (com repetição) e as datas aparecem aqui.';
+    box.innerHTML = '';
+    $('weekGenBtn').style.display = 'none';
+    return;
+  }
+  $('weekSummary').textContent = items.length + ' para os próximos 7 dias · ' + ready + ' com post pronto' + (done ? ' · ' + done + ' já postado(s)' : '');
+  box.innerHTML = items.map(function (it) {
+    var rec = posts[it.key];
+    var st = rec ? (rec.done ? '<span class="badge ok">✓ postado</span>' : '<span class="badge ok">pronto</span>') : '<span class="badge">falta gerar</span>';
+    var when = rec && rec.data.melhor_dia_hora ? '<div class="cal-theme">Postar: ' + esc(rec.data.melhor_dia_hora) + '</div>' : '';
+    return '<div class="cal-item ' + (it.kind === 'fixed' ? 'is-fixed' : '') + '" style="padding:10px 12px;">' +
+      '<div class="cal-date">' + esc(fmtShort(it.date, it.time)) + ' ' + (relLabel(it.date) ? '· ' + relLabel(it.date) : '') + '</div>' +
+      '<div class="cal-title" style="margin-bottom:2px;">' + esc(it.title) + ' ' + st + '</div>' + when + '</div>';
+  }).join('');
+  var btn = $('weekGenBtn');
+  btn.style.display = 'block';
+  btn.disabled = weekBusy;
+  btn.textContent = missing.length ? 'Gerar posts do que falta (' + missing.length + ')' : 'Tudo pronto — gerar de novo';
+}
+
+function weekGenerate() {
+  if (weekBusy) return;
+  var items = weekItems();
+  var posts = lsGet(LS_POSTS, {});
+  var todo = items.filter(function (it) { return !posts[it.key]; });
+  if (!todo.length) {
+    if (!confirm('Já existe post para tudo desta semana. Gerar tudo de novo?')) return;
+    todo = items;
+  }
+  weekBusy = true;
+  var prog = $('weekProgress');
+  prog.style.display = 'block';
+  $('weekGenBtn').disabled = true;
+  var okCount = 0, failMsg = '';
+  var i = 0;
+  function next() {
+    if (i >= todo.length) {
+      weekBusy = false;
+      prog.textContent = okCount + ' de ' + todo.length + ' gerado(s).' + (failMsg ? ' Parou em erro: ' + failMsg : '');
+      weekRender();
+      calRender();
+      return;
+    }
+    var it = todo[i];
+    prog.textContent = 'Gerando ' + (i + 1) + ' de ' + todo.length + ': ' + it.title + '...';
+    genPostCore(it).then(function () {
+      okCount++; i++;
+      setTimeout(next, 600);
+    }).catch(function (err) {
+      failMsg = err.message;
+      i = todo.length;
+      next();
+    });
+  }
+  next();
+}
+
+function copyText(text, btn) {
+  function ok() {
+    var o = btn.textContent;
+    btn.textContent = '✓ copiado';
+    setTimeout(function () { btn.textContent = o; }, 1600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text); ok(); });
+  } else { fallbackCopy(text); ok(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+
+function onCalClick(e) {
+  var btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  var itemEl = btn.closest('.cal-item');
+  if (!itemEl) return;
+  var i = parseInt(itemEl.getAttribute('data-i'), 10);
+  var it = calItems[i];
+  if (!it) return;
+  var act = btn.getAttribute('data-act');
+  var posts = lsGet(LS_POSTS, {});
+  var rec = posts[it.key];
+
+  if (act === 'gen') {
+    genPost(i, btn);
+  } else if (act === 'del') {
+    var ev = getEvents().find(function (x) { return x.id === it.id; });
+    var msg = ev && ev.weekly ? 'Apagar "' + it.title + '" e todas as repetições semanais?' : 'Apagar "' + it.title + '"?';
+    if (!confirm(msg)) return;
+    lsSet(LS_EVENTS, getEvents().filter(function (x) { return x.id !== it.id; }));
+    calRender();
+  } else if (act === 'copy' && rec) {
+    var f = btn.getAttribute('data-field');
+    var txt = f === 'story' ? rec.data.legenda_story : (rec.data.legenda_feed + '\n\n' + rec.data.hashtags);
+    copyText(txt, btn);
+  } else if (act === 'done' && rec) {
+    rec.done = !rec.done;
+    lsSet(LS_POSTS, posts);
+    openKey = it.key;
+    calRender();
+  } else if (act === 'art' && rec) {
+    prefillArt(it, rec);
+  }
+}
+
+// ---------- gerador de artes ----------
+var artBg = null;
+var crossImg = null;
+var artTimer = null;
+var artReady = false;
+
+function infoLine(it) {
+  var dayNames = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var s = dayNames[it.date.getDay()];
+  if (it.time) s += ' · ' + fmtTime(it.time);
+  return s;
+}
+
+function prefillArt(it, rec) {
+  artInit();
+  var l = rec.data.arte_linhas || {};
+  $('artTemplate').value = 'chamada';
+  $('artPre').value = l.antes || '';
+  $('artBig').value = l.destaque || it.title.split(' ')[0] || '';
+  $('artSub').value = l.depois || '';
+  $('artInfo').value = infoLine(it);
+  $('artFormat').value = rec.data.formato_principal === 'feed' ? 'feed' : 'story';
+  syncArtFields();
+  window.showTab('art');
+  window.scrollTo(0, 0);
+  renderArt();
+}
+
+function syncArtFields() {
+  var t = $('artTemplate').value;
+  $('artFieldsCall').style.display = t === 'chamada' ? 'block' : 'none';
+  $('artFieldsQuote').style.display = t === 'frase' ? 'block' : 'none';
+}
+
+function scheduleRender() {
+  clearTimeout(artTimer);
+  artTimer = setTimeout(renderArt, 180);
+}
+
+function artInit() {
+  if (artReady) { renderArt(); return; }
+  artReady = true;
+  $('artChurch').value = getProfile().name;
+  syncArtFields();
+  crossImg = new Image();
+  crossImg.onload = function () { renderArt(); };
+  crossImg.src = CROSS_SRC;
+  ['artBgStyle', 'artFormat', 'artTemplate', 'artChurch', 'artPre', 'artBig', 'artSub', 'artInfo', 'artQuote', 'artRef', 'artDark', 'artBlur'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
+    el.addEventListener('change', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
+  });
+  $('artPhoto').addEventListener('change', function (ev) {
+    var file = ev.target.files[0];
+    if (!file) return;
+    var img = new Image();
+    img.onload = function () { artBg = img; renderArt(); };
+    img.onerror = function () { alert('Não consegui abrir essa imagem.'); };
+    img.src = URL.createObjectURL(file);
+  });
+  $('artFrameBtn').addEventListener('click', function () {
+    var v = $('videoPreview');
+    if (!v || !v.videoWidth) { alert('Escolhe o vídeo na aba "Novo corte" primeiro, e deixa parado no ponto que quer.'); return; }
+    var c = document.createElement('canvas');
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    try { c.getContext('2d').drawImage(v, 0, 0); } catch (e) { alert('Não consegui pegar o frame: ' + e.message); return; }
+    artBg = c;
+    renderArt();
+  });
+  $('artDefaultBtn').addEventListener('click', function () { artBg = null; renderArt(); });
+  $('artShareBtn').addEventListener('click', shareArt);
+  $('artDownloadBtn').addEventListener('click', downloadArt);
+  renderArt();
+}
+
+function seeded(seed) {
+  var x = seed >>> 0;
+  return function () {
+    x = (x + 0x6D2B79F5) >>> 0;
+    var t = x;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var BG_STYLES = {
+  brasa:   { stops: ['#5a3322', '#2c1915', '#1a0e0b'], glow: 'rgba(255,125,55,0.38)', gx: 0.1, gy: 0.04, bokeh: 0 },
+  dourado: { stops: ['#6b4a1a', '#2d1f0e', '#150d06'], glow: 'rgba(255,200,90,0.45)', gx: 0.85, gy: 0.05, bokeh: 14 },
+  vinho:   { stops: ['#5b1424', '#2a0b14', '#13050a'], glow: 'rgba(255,90,90,0.30)', gx: 0.15, gy: 0.1, bokeh: 8 },
+  noite:   { stops: ['#14233f', '#0d1526', '#070b14'], glow: 'rgba(120,170,255,0.30)', gx: 0.8, gy: 0.06, bokeh: 12 },
+  raios:   { stops: ['#4a2a1c', '#24130f', '#120a08'], glow: 'rgba(255,170,90,0.40)', gx: 0.5, gy: -0.05, bokeh: 0, rays: true },
+  escuro:  { stops: ['#1f1412', '#160e0c', '#0f0907'], glow: 'rgba(255,125,55,0.12)', gx: 0.5, gy: 0.0, bokeh: 0 }
+};
+function drawStyleBackground(ctx, W, H) {
+  var st = BG_STYLES[$('artBgStyle').value] || BG_STYLES.brasa;
+  var g = ctx.createLinearGradient(0, 0, W * 0.6, H);
+  g.addColorStop(0, st.stops[0]);
+  g.addColorStop(0.5, st.stops[1]);
+  g.addColorStop(1, st.stops[2]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  if (st.rays) {
+    var cx = W * st.gx, cy = H * st.gy;
+    for (var r = 0; r < 9; r++) {
+      var ang = Math.PI * (0.25 + r * 0.063);
+      var wdt = 0.05 + (r % 3) * 0.02;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(ang - Math.PI / 2);
+      var rg0 = ctx.createLinearGradient(0, 0, 0, H * 1.1);
+      rg0.addColorStop(0, 'rgba(255,190,120,0.20)');
+      rg0.addColorStop(1, 'rgba(255,190,120,0)');
+      ctx.fillStyle = rg0;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-H * wdt, H * 1.1);
+      ctx.lineTo(H * wdt, H * 1.1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  if (st.bokeh) {
+    var rnd = seeded(7 + st.bokeh * 13);
+    for (var i = 0; i < st.bokeh; i++) {
+      var x = rnd() * W, y = rnd() * H * 0.9;
+      var rad = W * (0.03 + rnd() * 0.07);
+      var al = 0.05 + rnd() * 0.1;
+      var bg2 = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      bg2.addColorStop(0, st.glow.replace(/[\d.]+\)$/, al + ')'));
+      bg2.addColorStop(1, st.glow.replace(/[\d.]+\)$/, '0)'));
+      ctx.fillStyle = bg2;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  var rg = ctx.createRadialGradient(W * st.gx, H * st.gy, 10, W * st.gx, H * st.gy, W * 0.95);
+  rg.addColorStop(0, st.glow);
+  rg.addColorStop(1, st.glow.replace(/[\d.]+\)$/, '0)'));
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawBackground(ctx, W, H) {
+  ctx.fillStyle = '#1c100d';
+  ctx.fillRect(0, 0, W, H);
+  if (artBg) {
+    var iw = artBg.width || artBg.videoWidth;
+    var ih = artBg.height || artBg.videoHeight;
+    var sc = Math.max(W / iw, H / ih);
+    var dw = iw * sc, dh = ih * sc;
+    if ($('artBlur').checked) {
+      try { ctx.filter = 'blur(10px)'; } catch (e) {}
+      ctx.drawImage(artBg, (W - dw) / 2 - 24, (H - dh) / 2 - 24, dw + 48, dh + 48);
+      try { ctx.filter = 'none'; } catch (e) {}
+    } else {
+      ctx.drawImage(artBg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+    var dark = parseFloat($('artDark').value) || 0;
+    ctx.fillStyle = 'rgba(18,9,7,' + dark + ')';
+    ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * 0.1, H * 0.04, 10, W * 0.1, H * 0.04, W * 0.95);
+    rg.addColorStop(0, 'rgba(255,125,55,0.30)');
+    rg.addColorStop(1, 'rgba(255,125,55,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    drawStyleBackground(ctx, W, H);
+  }
+}
+
+function setSpacing(ctx, v) { try { ctx.letterSpacing = v; } catch (e) {} }
+
+function drawCallTemplate(ctx, W, H, isStory) {
+  var pre = ($('artPre').value || '').trim().toLowerCase();
+  var word = ($('artBig').value || '').trim().toLowerCase();
+  var sub = ($('artSub').value || '').trim().toLowerCase();
+  if (!word) word = 'título';
+
+  var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
+  var big = W * 0.24;
+  var cut = word.length <= 3 ? word.length : Math.ceil(word.length / 2);
+  var top = word.slice(0, cut);
+  var bot = word.slice(cut);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.font = '700 ' + big + 'px ' + FONT;
+  var bigW = Math.max(ctx.measureText(top).width, bot ? ctx.measureText(bot).width : 0);
+  var maxW = W * 0.72;
+  if (bigW > maxW) { big = big * maxW / bigW; bigW = maxW; }
+
+  var smallF = big * 0.31;
+  var barH = W * 0.02;
+  var barLen = W * 0.16;
+
+  // alturas (linhas de base) a partir do topo do grupo
+  var hasAscTop = /[bdfhklt]/.test(top);
+  var lastHalf = bot || top;
+  var hasDescBot = /[gjpqy\u00e7]/.test(lastHalf);
+  var preBase = smallF * 0.78;
+  var big1 = preBase + big * 0.70 + (hasAscTop ? big * 0.2 : 0);
+  var big2 = bot ? big1 + big * 0.64 : big1;
+  var subBase = big2 + big * 0.42 + (hasDescBot ? big * 0.14 : 0);
+  var groupH = subBase + smallF * 0.3;
+
+  var areaTop = isStory ? 380 : 230;
+  var areaBot = isStory ? 1470 : 1090;
+  var y0 = areaTop + ((areaBot - areaTop) - groupH) / 2;
+
+  // larguras das linhas pequenas
+  ctx.font = '600 ' + smallF + 'px ' + FONT;
+  var preW = pre ? ctx.measureText(pre).width : 0;
+  var subW = sub ? ctx.measureText(sub).width : 0;
+
+  var x0 = (W - bigW) / 2;
+  var preX = x0 + bigW * 0.22;
+  var gap = W * 0.025;
+  var preBarX = preX + preW + (pre ? gap : 0);
+  var subX = x0 - bigW * 0.08;
+  var subBarX = subX - W * 0.05;
+
+  // extensões para centralizar o conjunto
+  var minX = Math.min(x0, pre ? preX : x0, sub ? subBarX : x0);
+  var maxX = Math.max(x0 + bigW, pre ? preBarX + barLen : 0, sub ? subX + subW : 0);
+  var dx = W / 2 - (minX + maxX) / 2;
+  var m = W * 0.05;
+  if (minX + dx < m) dx += m - (minX + dx);
+  if (maxX + dx > W - m) dx -= (maxX + dx) - (W - m);
+
+  // linha pequena de cima + barra e ponto
+  if (pre) {
+    ctx.fillStyle = '#fff';
+    ctx.font = '600 ' + smallF + 'px ' + FONT;
+    ctx.fillText(pre, preX + dx, y0 + preBase);
+    var barY = y0 + preBase - smallF * 0.5 - barH / 2;
+    ctx.fillRect(preBarX + dx, barY, barLen, barH);
+    ctx.beginPath();
+    ctx.arc(preBarX + dx + barLen * 0.3, barY + barH + barH * 1.0, barH * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // palavra grande: metade de cima branca, metade de baixo laranja
+  ctx.font = '700 ' + big + 'px ' + FONT;
+  ctx.fillStyle = '#fff';
+  ctx.fillText(top, x0 + dx, y0 + big1);
+  if (bot) {
+    ctx.fillStyle = ORANGE;
+    ctx.fillText(bot, x0 + dx + big * 0.01, y0 + big2);
+  }
+
+  // linha de baixo: barra branca + texto laranja
+  if (sub) {
+    ctx.font = '600 ' + smallF + 'px ' + FONT;
+    ctx.fillStyle = ORANGE;
+    ctx.fillText(sub, subX + dx, y0 + subBase);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(subBarX + dx, y0 + subBase - smallF * 0.75 - W * 0.012 - barH, barLen * 1.05, barH);
+  }
+}
+
+function parseQuote(text) {
+  // uma "palavra" pode ter vários trechos de cor (ex: *você*, com a vírgula colada)
+  var parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+  var words = [], cur = [];
+  function flush() { if (cur.length) { words.push(cur); cur = []; } }
+  parts.forEach(function (p) {
+    var hl = false, t = p;
+    if (p.length > 2 && p.charAt(0) === '*' && p.charAt(p.length - 1) === '*') { hl = true; t = p.slice(1, -1); }
+    t.split(/(\s+)/).forEach(function (piece) {
+      if (!piece) return;
+      if (/^\s+$/.test(piece)) flush();
+      else cur.push({ t: piece, hl: hl });
+    });
+  });
+  flush();
+  return words;
+}
+function wrapWords(ctx, words, maxW) {
+  var sp = ctx.measureText(' ').width;
+  var lines = [], cur = [], curW = 0;
+  words.forEach(function (segs) {
+    var w = 0;
+    var sized = segs.map(function (s) { var sw = ctx.measureText(s.t).width; w += sw; return { t: s.t, hl: s.hl, width: sw }; });
+    if (cur.length && curW + sp + w > maxW) { lines.push({ items: cur, width: curW }); cur = []; curW = 0; }
+    curW += (cur.length ? sp : 0) + w;
+    cur.push({ segs: sized, width: w });
+  });
+  if (cur.length) lines.push({ items: cur, width: curW });
+  return { lines: lines, sp: sp };
+}
+
+function drawQuoteTemplate(ctx, W, H, isStory) {
+  var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
+  var text = ($('artQuote').value || '').trim() || 'Escreve sua frase aqui.';
+  var ref = ($('artRef').value || '').trim();
+  var words = parseQuote(text);
+  var maxW = W * 0.8;
+  var areaTop = isStory ? 420 : 330;
+  var areaBot = isStory ? 1250 : 990;
+  var maxH = (areaBot - areaTop) * 0.82;
+  var size = W * 0.085;
+  var lay, lh;
+  for (var n = 0; n < 30; n++) {
+    ctx.font = '700 ' + size + 'px ' + FONT;
+    lay = wrapWords(ctx, words, maxW);
+    lh = size * 1.2;
+    if (lay.lines.length * lh <= maxH && lay.lines.length <= 9) break;
+    size *= 0.94;
+  }
+  var totalH = lay.lines.length * lh;
+  var refH = ref ? W * 0.11 : 0;
+  var blockH = totalH + refH;
+  var yStart = areaTop + ((areaBot - areaTop) - blockH) / 2;
+
+  // aspas laranjas
+  var markF = W * 0.2;
+  ctx.font = '700 ' + markF + 'px ' + FONT;
+  ctx.fillStyle = ORANGE;
+  ctx.textAlign = 'center';
+  ctx.fillText('“', W / 2, yStart + markF * 0.15 - W * 0.01);
+
+  ctx.textAlign = 'left';
+  ctx.font = '700 ' + size + 'px ' + FONT;
+  var y = yStart + size * 0.95;
+  lay.lines.forEach(function (ln) {
+    var x = (W - ln.width) / 2;
+    ln.items.forEach(function (o) {
+      o.segs.forEach(function (s) {
+        ctx.fillStyle = s.hl ? ORANGE : '#fff';
+        ctx.fillText(s.t, x, y);
+        x += s.width;
+      });
+      x += lay.sp;
+    });
+    y += lh;
+  });
+
+  if (ref) {
+    var barW = W * 0.1;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect((W - barW) / 2, y + W * 0.005, barW, W * 0.01);
+    ctx.font = '600 ' + (W * 0.04) + 'px ' + FONT;
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'center';
+    ctx.fillText(ref, W / 2, y + W * 0.075);
+    ctx.textAlign = 'left';
+  }
+}
+
+function drawFooter(ctx, W, H, isStory) {
+  var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
+  var info = ($('artInfo').value || '').trim();
+  var bottomY = isStory ? H - 430 : H - 110;
+  if (crossImg && crossImg.complete && crossImg.naturalWidth) {
+    var cw = W * 0.17;
+    var ch = cw * crossImg.naturalHeight / crossImg.naturalWidth;
+    ctx.drawImage(crossImg, W - W * 0.09 - cw, bottomY - ch, cw, ch);
+  }
+  if (info) {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fff';
+    ctx.font = '600 ' + (W * 0.04) + 'px ' + FONT;
+    setSpacing(ctx, (W * 0.003) + 'px');
+    ctx.fillText(info.toUpperCase(), W * 0.09, bottomY - W * 0.02);
+    setSpacing(ctx, '0px');
+    ctx.fillStyle = ORANGE;
+    ctx.fillRect(W * 0.09, bottomY - W * 0.095, W * 0.07, W * 0.008);
+  }
+}
+
+function renderArt() {
+  var canvas = $('artCanvas');
+  if (!canvas) return;
+  var fmt = $('artFormat').value;
+  var isStory = fmt === 'story';
+  var W = 1080, H = isStory ? 1920 : 1350;
+  var go = function () {
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    drawBackground(ctx, W, H);
+
+    // nome da igreja no topo
+    var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
+    var name = ($('artChurch').value || '').trim();
+    if (name) {
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      var nf = W * 0.052;
+      ctx.font = '600 ' + nf + 'px ' + FONT;
+      while (ctx.measureText(name).width > W * 0.86 && nf > 20) { nf *= 0.95; ctx.font = '600 ' + nf + 'px ' + FONT; }
+      ctx.fillText(name, W / 2, isStory ? 330 : 150);
+      ctx.textAlign = 'left';
+    }
+
+    if ($('artTemplate').value === 'frase') drawQuoteTemplate(ctx, W, H, isStory);
+    else drawCallTemplate(ctx, W, H, isStory);
+    drawFooter(ctx, W, H, isStory);
+  };
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all([document.fonts.load('600 80px Outfit'), document.fonts.load('700 80px Outfit')]).catch(function () {})
+    : Promise.resolve();
+  fontsReady.then(go);
+}
+
+function artFileName() {
+  var base = ($('artTemplate').value === 'frase' ? $('artQuote').value : ($('artPre').value + ' ' + $('artBig').value + ' ' + $('artSub').value)) || 'arte';
+  return 'arte-' + (slug(base).slice(0, 40) || 'igreja') + '-' + $('artFormat').value + '.png';
+}
+function artBlob() {
+  return new Promise(function (resolve) { $('artCanvas').toBlob(resolve, 'image/png'); });
+}
+function downloadArt() {
+  artBlob().then(function (b) {
+    if (!b) { alert('Não consegui gerar o arquivo.'); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = artFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+}
+function shareArt() {
+  artBlob().then(function (b) {
+    if (!b) { alert('Não consegui gerar o arquivo.'); return; }
+    var file = new File([b], artFileName(), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function () {});
+    } else {
+      downloadArt();
+    }
+  });
+}
+
+// ---------- ligações ----------
+function init() {
+  loadProfileForm();
+  var today = new Date();
+  $('evDate').value = ymd(today);
+  $('profSaveBtn').addEventListener('click', saveProfile);
+  $('evAddBtn').addEventListener('click', addEvent);
+  $('calRange').addEventListener('change', calRender);
+  $('calList').addEventListener('click', onCalClick);
+  $('weekGenBtn').addEventListener('click', weekGenerate);
+  calRender();
+}
+
+window.calRender = calRender;
+window.artInit = artInit;
+window.__cal = { weekItems: weekItems, easter: easter, fixedDates: fixedDates, buildItems: buildItems, buildPostPrompt: buildPostPrompt };
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+
 </script>
 
 <script>
