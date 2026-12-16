@@ -676,14 +676,19 @@
   details.profile-box[open] > summary { margin-bottom: 12px; }
 
   .art-wrap { text-align: center; margin: 14px 0 6px; }
-  .fit-opt { display: flex; gap: 12px; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+  #artFitOpts { width: 100%; max-width: 100%; overflow: hidden; }
+  #viewArt, #viewArt .step { min-width: 0; max-width: 100%; }
+  .fit-opt { display: flex; flex-wrap: wrap; gap: 12px; box-sizing: border-box; width: 100%; max-width: 100%; overflow: hidden; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
   .fit-opt canvas { width: 96px; height: auto; border-radius: 8px; flex: none; align-self: flex-start; background: #1c100d; }
-  .fit-opt .fit-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
+  .fit-opt .fit-body { flex: 1 1 150px; min-width: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
   .fit-opt .fit-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
   .fit-opt .fit-line { color: var(--text); word-break: break-word; }
   .fit-opt .fit-line b { color: var(--text-dim); font-weight: 500; }
   .fit-opt .fit-why { color: var(--text-dim); margin: 6px 0 8px; font-style: italic; }
-  .fit-opt button { margin-top: 0; padding: 9px 14px; font-size: 14px; }
+  .fit-opt button { margin-top: 0; padding: 9px 14px; font-size: 14px; width: 100%; box-sizing: border-box; white-space: normal; }
+  .fit-opt canvas { cursor: zoom-in; }
+  .fit-opt canvas.big { width: 100%; max-width: 360px; margin: 0 auto; cursor: zoom-out; }
+  @media (max-width: 400px) { .fit-opt canvas { width: 150px; margin: 0 auto; } .fit-opt canvas.big { width: 100%; } }
   .fit-warn { margin-top: 8px; font-size: 12.5px; color: #ffb347; line-height: 1.4; }
   #artCanvas {
     width: 100%;
@@ -3736,7 +3741,8 @@ function buildFitPrompt(text, avoid) {
   var p = getProfile();
   return 'Você é designer de posts para a igreja "' + p.name + '" (' + p.place + '). Tom: ' + p.tone + '.\n' +
     'A pessoa digitou este texto livre para uma arte de Instagram (story/feed):\n---\n' + text + '\n---\n\n' +
-    'Encaixe o texto em modelos. NÃO invente dias, horas, locais, versículos ou fatos que não estejam no texto. Mantenha as palavras da pessoa, só reorganize e encurte quando precisar.\n\n' +
+    'Encaixe o texto em modelos. Use SOMENTE palavras que a pessoa escreveu: não crie chamadas novas (como "participe") nem invente dias, horas, locais, versículos ou fatos. Só reorganize e encurte. Nenhuma palavra do texto deve se perder: o que não for dia/hora/local vai nas linhas de cima, grande ou laranja.\n' +
+    '"info" é SOMENTE para dia da semana, data, horário ou local (ex: "quinta · 19h30"). NUNCA ponha pedaço da frase em "info" (como "do ano"). Se o texto não trouxer dia, hora ou local além do nome do evento, deixe "info" vazio.\n\n' +
     'MODELO "chamada" (o do culto): ' +
     '"antes" = linha pequena em cima, no máximo 4 palavras; ' +
     '"destaque" = UMA única palavra curta (até 9 letras), é a palavra gigante; ' +
@@ -3797,6 +3803,8 @@ function renderFitOpts(aviso) {
     var card = document.createElement('div');
     card.className = 'fit-opt';
     var cv = document.createElement('canvas');
+    cv.title = 'Toque para ampliar';
+    cv.addEventListener('click', function () { cv.classList.toggle('big'); });
     card.appendChild(cv);
     var body = document.createElement('div');
     body.className = 'fit-body';
