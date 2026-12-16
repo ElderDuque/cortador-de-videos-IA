@@ -676,6 +676,15 @@
   details.profile-box[open] > summary { margin-bottom: 12px; }
 
   .art-wrap { text-align: center; margin: 14px 0 6px; }
+  .fit-opt { display: flex; gap: 12px; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+  .fit-opt canvas { width: 96px; height: auto; border-radius: 8px; flex: none; align-self: flex-start; background: #1c100d; }
+  .fit-opt .fit-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
+  .fit-opt .fit-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .fit-opt .fit-line { color: var(--text); word-break: break-word; }
+  .fit-opt .fit-line b { color: var(--text-dim); font-weight: 500; }
+  .fit-opt .fit-why { color: var(--text-dim); margin: 6px 0 8px; font-style: italic; }
+  .fit-opt button { margin-top: 0; padding: 9px 14px; font-size: 14px; }
+  .fit-warn { margin-top: 8px; font-size: 12.5px; color: #ffb347; line-height: 1.4; }
   #artCanvas {
     width: 100%;
     max-width: 400px;
@@ -1091,12 +1100,22 @@
     </div>
 
     <div class="step">
-      <div class="step-label"><span class="step-num">2</span>Textos</div>
+      <div class="step-label"><span class="step-num">2</span>Escreva do seu jeito (opcional)</div>
+      <label class="field-label">Digite o texto todo, como falaria. O app sugere como encaixar, e a arte só muda se você aprovar.</label>
+      <textarea id="artFree" style="min-height:80px; margin-bottom:10px;" placeholder="ex: Venha para a última quinta profética do ano, quinta às 19h30"></textarea>
+      <button type="button" class="primary" id="artSuggestBtn">Sugerir encaixe</button>
+      <div id="artFitStatus" class="note" style="border-top:none; margin-top:8px; padding-top:0; display:none;"></div>
+      <div id="artFitOpts"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">3</span>Textos (ajuste na mão)</div>
       <div id="artFieldsCall">
         <label class="field-label">Linha pequena em cima (ex: culto)</label>
         <input type="text" id="artPre" class="field-gap" placeholder="culto">
         <label class="field-label">Palavra grande (ex: quinta)</label>
         <input type="text" id="artBig" class="field-gap" placeholder="quinta">
+        <div id="artBigHint" class="fit-warn" style="display:none; margin:-6px 0 12px;"></div>
         <label class="field-label">Linha laranja embaixo (ex: profética)</label>
         <input type="text" id="artSub" class="field-gap" placeholder="profética">
       </div>
@@ -1111,7 +1130,7 @@
     </div>
 
     <div class="step">
-      <div class="step-label"><span class="step-num">3</span>Fundo</div>
+      <div class="step-label"><span class="step-num">4</span>Fundo</div>
       <label class="field-label" style="margin-top:4px;">Estilo do fundo padrão</label>
       <select id="artBgStyle" class="field-gap">
         <option value="brasa" selected>Brasa (marrom e laranja)</option>
@@ -1139,7 +1158,7 @@
     </div>
 
     <div class="step">
-      <div class="step-label"><span class="step-num">4</span>Arte pronta</div>
+      <div class="step-label"><span class="step-num">5</span>Arte pronta</div>
       <div class="art-wrap"><canvas id="artCanvas" width="1080" height="1920"></canvas></div>
       <button type="button" class="primary" id="artShareBtn">Compartilhar (abre o Instagram)</button>
       <button type="button" class="primary" id="artDownloadBtn" style="background: var(--panel-2); color: var(--accent); border: 1px solid var(--accent-dim);">Baixar PNG</button>
@@ -3316,7 +3335,7 @@ function syncArtFields() {
 
 function scheduleRender() {
   clearTimeout(artTimer);
-  artTimer = setTimeout(renderArt, 180);
+  artTimer = setTimeout(renderArt, 450);
 }
 
 function artInit() {
@@ -3351,6 +3370,8 @@ function artInit() {
     renderArt();
   });
   $('artDefaultBtn').addEventListener('click', function () { artBg = null; renderArt(); });
+  $('artSuggestBtn').addEventListener('click', suggestFit);
+  $('artBig').addEventListener('input', updateBigHint);
   $('artShareBtn').addEventListener('click', shareArt);
   $('artDownloadBtn').addEventListener('click', downloadArt);
   renderArt();
@@ -3459,11 +3480,12 @@ function drawCallTemplate(ctx, W, H, isStory) {
   var pre = ($('artPre').value || '').trim().toLowerCase();
   var word = ($('artBig').value || '').trim().toLowerCase();
   var sub = ($('artSub').value || '').trim().toLowerCase();
-  if (!word) word = 'título';
+  var placeholder = !word;
+  if (placeholder) word = 'título';
 
   var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
   var big = W * 0.24;
-  var cut = word.length <= 3 ? word.length : Math.ceil(word.length / 2);
+  var cut = (placeholder || word.length <= 3) ? word.length : Math.ceil(word.length / 2);
   var top = word.slice(0, cut);
   var bot = word.slice(cut);
 
@@ -3478,8 +3500,27 @@ function drawCallTemplate(ctx, W, H, isStory) {
   var barH = W * 0.02;
   var barLen = W * 0.16;
 
+  // largura do conjunto: se a linha pequena for comprida, encolhe até caber na tela
+  var preW, subW, x0, preX, gap, preBarX, subX, subBarX, minX, maxX;
+  for (var fit = 0; fit < 20; fit++) {
+    ctx.font = '600 ' + smallF + 'px ' + FONT;
+    preW = pre ? ctx.measureText(pre).width : 0;
+    subW = sub ? ctx.measureText(sub).width : 0;
+    x0 = (W - bigW) / 2;
+    preX = x0 + bigW * 0.22;
+    gap = W * 0.025;
+    preBarX = preX + preW + (pre ? gap : 0);
+    subX = x0 - bigW * 0.08;
+    subBarX = subX - W * 0.05;
+    minX = Math.min(x0, pre ? preX : x0, sub ? subBarX : x0);
+    maxX = Math.max(x0 + bigW, pre ? preBarX + barLen : 0, sub ? subX + subW : 0);
+    if (maxX - minX <= W * 0.88) break;
+    smallF *= 0.93;
+    barLen *= 0.93;
+  }
+
   // alturas (linhas de base) a partir do topo do grupo
-  var hasAscTop = /[bdfhklt]/.test(top);
+  var hasAscTop = /[bdfhijklt]/.test(top);
   var lastHalf = bot || top;
   var hasDescBot = /[gjpqy\u00e7]/.test(lastHalf);
   var preBase = smallF * 0.78;
@@ -3492,21 +3533,6 @@ function drawCallTemplate(ctx, W, H, isStory) {
   var areaBot = isStory ? 1470 : 1090;
   var y0 = areaTop + ((areaBot - areaTop) - groupH) / 2;
 
-  // larguras das linhas pequenas
-  ctx.font = '600 ' + smallF + 'px ' + FONT;
-  var preW = pre ? ctx.measureText(pre).width : 0;
-  var subW = sub ? ctx.measureText(sub).width : 0;
-
-  var x0 = (W - bigW) / 2;
-  var preX = x0 + bigW * 0.22;
-  var gap = W * 0.025;
-  var preBarX = preX + preW + (pre ? gap : 0);
-  var subX = x0 - bigW * 0.08;
-  var subBarX = subX - W * 0.05;
-
-  // extensões para centralizar o conjunto
-  var minX = Math.min(x0, pre ? preX : x0, sub ? subBarX : x0);
-  var maxX = Math.max(x0 + bigW, pre ? preBarX + barLen : 0, sub ? subX + subW : 0);
   var dx = W / 2 - (minX + maxX) / 2;
   var m = W * 0.05;
   if (minX + dx < m) dx += m - (minX + dx);
@@ -3526,7 +3552,7 @@ function drawCallTemplate(ctx, W, H, isStory) {
 
   // palavra grande: metade de cima branca, metade de baixo laranja
   ctx.font = '700 ' + big + 'px ' + FONT;
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = placeholder ? 'rgba(255,255,255,0.18)' : '#fff';
   ctx.fillText(top, x0 + dx, y0 + big1);
   if (bot) {
     ctx.fillStyle = ORANGE;
@@ -3653,40 +3679,186 @@ function drawFooter(ctx, W, H, isStory) {
   }
 }
 
-function renderArt() {
-  var canvas = $('artCanvas');
-  if (!canvas) return;
+function paintArt(canvas) {
   var fmt = $('artFormat').value;
   var isStory = fmt === 'story';
   var W = 1080, H = isStory ? 1920 : 1350;
-  var go = function () {
-    canvas.width = W;
-    canvas.height = H;
-    var ctx = canvas.getContext('2d');
-    drawBackground(ctx, W, H);
+  canvas.width = W;
+  canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  drawBackground(ctx, W, H);
 
-    // nome da igreja no topo
-    var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
-    var name = ($('artChurch').value || '').trim();
-    if (name) {
-      ctx.fillStyle = '#fff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic';
-      var nf = W * 0.052;
-      ctx.font = '600 ' + nf + 'px ' + FONT;
-      while (ctx.measureText(name).width > W * 0.86 && nf > 20) { nf *= 0.95; ctx.font = '600 ' + nf + 'px ' + FONT; }
-      ctx.fillText(name, W / 2, isStory ? 330 : 150);
-      ctx.textAlign = 'left';
-    }
+  // nome da igreja no topo
+  var FONT = 'Outfit, Poppins, Montserrat, Arial, sans-serif';
+  var name = ($('artChurch').value || '').trim();
+  if (name) {
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    var nf = W * 0.052;
+    ctx.font = '600 ' + nf + 'px ' + FONT;
+    while (ctx.measureText(name).width > W * 0.86 && nf > 20) { nf *= 0.95; ctx.font = '600 ' + nf + 'px ' + FONT; }
+    ctx.fillText(name, W / 2, isStory ? 330 : 150);
+    ctx.textAlign = 'left';
+  }
 
-    if ($('artTemplate').value === 'frase') drawQuoteTemplate(ctx, W, H, isStory);
-    else drawCallTemplate(ctx, W, H, isStory);
-    drawFooter(ctx, W, H, isStory);
-  };
-  var fontsReady = (document.fonts && document.fonts.load)
+  if ($('artTemplate').value === 'frase') drawQuoteTemplate(ctx, W, H, isStory);
+  else drawCallTemplate(ctx, W, H, isStory);
+  drawFooter(ctx, W, H, isStory);
+}
+function artFontsReady() {
+  return (document.fonts && document.fonts.load)
     ? Promise.all([document.fonts.load('600 80px Outfit'), document.fonts.load('700 80px Outfit')]).catch(function () {})
     : Promise.resolve();
-  fontsReady.then(go);
+}
+function renderArt() {
+  var canvas = $('artCanvas');
+  if (!canvas) return;
+  artFontsReady().then(function () { paintArt(canvas); });
+}
+
+// ---------- "Escreva do seu jeito": sugestão de encaixe com aprovação ----------
+var FIT_FIELDS = { template: 'artTemplate', pre: 'artPre', big: 'artBig', sub: 'artSub', info: 'artInfo', quote: 'artQuote', ref: 'artRef' };
+function withValues(vals, fn) {
+  var old = {};
+  Object.keys(FIT_FIELDS).forEach(function (k) { old[k] = $(FIT_FIELDS[k]).value; });
+  try {
+    Object.keys(vals).forEach(function (k) { if (FIT_FIELDS[k]) $(FIT_FIELDS[k]).value = vals[k]; });
+    fn();
+  } finally {
+    Object.keys(FIT_FIELDS).forEach(function (k) { $(FIT_FIELDS[k]).value = old[k]; });
+  }
+}
+var fitOpts = [];
+var fitBusy = false;
+
+function buildFitPrompt(text, avoid) {
+  var p = getProfile();
+  return 'Você é designer de posts para a igreja "' + p.name + '" (' + p.place + '). Tom: ' + p.tone + '.\n' +
+    'A pessoa digitou este texto livre para uma arte de Instagram (story/feed):\n---\n' + text + '\n---\n\n' +
+    'Encaixe o texto em modelos. NÃO invente dias, horas, locais, versículos ou fatos que não estejam no texto. Mantenha as palavras da pessoa, só reorganize e encurte quando precisar.\n\n' +
+    'MODELO "chamada" (o do culto): ' +
+    '"antes" = linha pequena em cima, no máximo 4 palavras; ' +
+    '"destaque" = UMA única palavra curta (até 9 letras), é a palavra gigante; ' +
+    '"depois" = linha embaixo em laranja, no máximo 3 palavras (pode ficar vazia); ' +
+    '"info" = linha de informação curta, tipo "quinta · 19h30" (vazia se o texto não trouxer dia/hora/local).\n' +
+    'MODELO "frase": "frase" = texto corrido de até 16 palavras, com *asteriscos* em volta de 1 ou 2 palavras que ficam laranja; "ref" = autor ou referência (vazia se não houver); "info" igual acima.\n\n' +
+    'Dê 2 opções diferentes entre si (se o texto é um convite/evento, prefira 2 variações de "chamada" ou 1 "chamada" e 1 "frase"; se é uma mensagem/reflexão, prefira "frase"). Em "motivo", explique em uma frase curta, em português simples, por que essa divisão funciona. ' +
+    'Se algo do texto não coube, diga em "aviso" (senão deixe vazio).\n' +
+    (avoid ? 'Já sugeri isto antes, faça diferente: ' + avoid + '\n' : '') +
+    '\nResponda SOMENTE com JSON válido, sem markdown, neste formato:\n' +
+    '{"opcoes":[{"modelo":"chamada","antes":"","destaque":"","depois":"","info":"","frase":"","ref":"","motivo":""}],"aviso":""}';
+}
+function cleanFitOption(o) {
+  function t(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }
+  var modelo = o && o.modelo === 'frase' ? 'frase' : 'chamada';
+  var dest = t(o.destaque, 40).split(' ')[0];
+  return {
+    modelo: modelo,
+    antes: t(o.antes, 60), destaque: dest, depois: t(o.depois, 50),
+    info: t(o.info, 50), frase: t(o.frase, 220), ref: t(o.ref, 60), motivo: t(o.motivo, 200)
+  };
+}
+function fitVals(o) {
+  if (o.modelo === 'frase') return { template: 'frase', quote: o.frase, ref: o.ref, info: o.info };
+  return { template: 'chamada', pre: o.antes, big: o.destaque, sub: o.depois, info: o.info };
+}
+function fitStatus(msg) {
+  var el = $('artFitStatus');
+  el.style.display = msg ? 'block' : 'none';
+  el.textContent = msg || '';
+}
+function suggestFit() {
+  if (fitBusy) return;
+  var text = ($('artFree').value || '').trim();
+  if (text.length < 3) { alert('Digita o texto da arte na caixa primeiro.'); return; }
+  if (typeof window.callAI !== 'function') { alert('Função de IA não encontrada. Recarrega o app.'); return; }
+  var avoid = fitOpts.length ? fitOpts.map(function (o) { return o.modelo === 'frase' ? o.frase : [o.antes, o.destaque, o.depois].join(' / '); }).join(' | ') : '';
+  fitBusy = true;
+  var btn = $('artSuggestBtn'), orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Pensando...';
+  fitStatus('');
+  window.callAI(buildFitPrompt(text, avoid)).then(function (parsed) {
+    var list = (parsed && parsed.opcoes) || [];
+    fitOpts = list.slice(0, 3).map(cleanFitOption).filter(function (o) { return o.modelo === 'frase' ? o.frase : o.destaque; });
+    if (!fitOpts.length) throw new Error('A IA não devolveu opções. Tenta de novo.');
+    renderFitOpts(parsed && parsed.aviso ? String(parsed.aviso) : '');
+  }).catch(function (err) {
+    console.error(err);
+    alert('Não consegui sugerir agora: ' + err.message);
+  }).then(function () {
+    fitBusy = false; btn.disabled = false; btn.textContent = orig;
+  });
+}
+function renderFitOpts(aviso) {
+  var box = $('artFitOpts');
+  box.innerHTML = '';
+  fitOpts.forEach(function (o, idx) {
+    var card = document.createElement('div');
+    card.className = 'fit-opt';
+    var cv = document.createElement('canvas');
+    card.appendChild(cv);
+    var body = document.createElement('div');
+    body.className = 'fit-body';
+    var lines = '';
+    if (o.modelo === 'frase') {
+      lines += '<div class="fit-line"><b>frase:</b> ' + esc(o.frase) + '</div>';
+      if (o.ref) lines += '<div class="fit-line"><b>ref:</b> ' + esc(o.ref) + '</div>';
+    } else {
+      if (o.antes) lines += '<div class="fit-line"><b>em cima:</b> ' + esc(o.antes) + '</div>';
+      lines += '<div class="fit-line"><b>palavra grande:</b> ' + esc(o.destaque) + '</div>';
+      if (o.depois) lines += '<div class="fit-line"><b>laranja:</b> ' + esc(o.depois) + '</div>';
+    }
+    if (o.info) lines += '<div class="fit-line"><b>info:</b> ' + esc(o.info) + '</div>';
+    var cur = $('artTemplate').value;
+    var swap = (o.modelo !== cur) ? ' (troca o modelo ao aplicar)' : '';
+    body.innerHTML = '<div class="fit-tag">Opção ' + (idx + 1) + ' · ' + (o.modelo === 'frase' ? 'Frase' : 'Chamada') + swap + '</div>' + lines +
+      (o.motivo ? '<div class="fit-why">' + esc(o.motivo) + '</div>' : '');
+    var ap = document.createElement('button');
+    ap.type = 'button'; ap.className = 'primary'; ap.textContent = 'Aplicar na arte';
+    ap.addEventListener('click', function () { applyFit(idx); });
+    body.appendChild(ap);
+    card.appendChild(body);
+    box.appendChild(card);
+    artFontsReady().then(function () { withValues(fitVals(o), function () { paintArt(cv); }); });
+  });
+  if (aviso) {
+    var w = document.createElement('div');
+    w.className = 'fit-warn';
+    w.textContent = '⚠ ' + aviso;
+    box.appendChild(w);
+  }
+  var again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'ghost';
+  again.style.marginTop = '12px';
+  again.textContent = 'Outra sugestão';
+  again.addEventListener('click', suggestFit);
+  box.appendChild(again);
+}
+function applyFit(idx) {
+  var o = fitOpts[idx];
+  if (!o) return;
+  var v = fitVals(o);
+  Object.keys(v).forEach(function (k) { $(FIT_FIELDS[k]).value = v[k]; });
+  if (o.modelo === 'frase') { /* campos da chamada ficam como estavam */ } else { $('artQuote').value = $('artQuote').value; }
+  syncArtFields();
+  updateBigHint();
+  renderArt();
+  fitStatus('✓ Aplicado. Dá pra ajustar os campos abaixo na mão. A arte está logo abaixo, em "Arte pronta".');
+  var c = $('artCanvas');
+  if (c && c.scrollIntoView) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 250);
+}
+function updateBigHint() {
+  var el = $('artBigHint');
+  if (!el) return;
+  var v = ($('artBig').value || '').trim();
+  if (v && (/\s/.test(v) || v.length > 10)) {
+    el.style.display = 'block';
+    el.textContent = 'A palavra grande funciona melhor com UMA palavra curta. Pra frase ou texto longo, use "Escreva do seu jeito" lá em cima ou o modelo "Frase".';
+  } else {
+    el.style.display = 'none';
+  }
 }
 
 function artFileName() {
