@@ -1170,6 +1170,25 @@
           <button type="button" class="ghost" id="artCultoVideoClear">Tirar vídeo</button>
         </div>
         <div id="artCultoVideoInfo" class="note" style="border-top:none; padding-top:6px; margin-top:6px;"></div>
+        <button type="button" class="ghost" id="artCultoPlayBtn" style="width:100%; margin-bottom:8px;">▶ Tocar prévia (com a arte por cima)</button>
+        <input type="range" id="artCultoSeek" min="0" max="1000" step="1" value="0" style="margin-bottom:12px;">
+        <label class="field-label" style="margin-top:6px;">Enquadramento da foto/vídeo (recorte)</label>
+        <div class="note" style="border-top:none; padding-top:0; margin:0 0 6px;">Zoom</div>
+        <input type="range" id="artZoom" min="1" max="3" step="0.05" value="1" style="margin-bottom:8px;">
+        <div class="note" style="border-top:none; padding-top:0; margin:0 0 6px;">Mover para esquerda / direita</div>
+        <input type="range" id="artPosX" min="0" max="100" step="1" value="50" style="margin-bottom:8px;">
+        <div class="note" style="border-top:none; padding-top:0; margin:0 0 6px;">Mover para cima / baixo</div>
+        <input type="range" id="artPosY" min="0" max="100" step="1" value="50" style="margin-bottom:8px;">
+        <button type="button" class="ghost" id="artFrameReset" style="width:100%; margin-bottom:12px;">Centralizar e tirar o zoom</button>
+        <label class="field-label">Cortar o vídeo (trecho que vai ser usado)</label>
+        <div class="row field-gap">
+          <div><label class="field-label">Início (s)</label><input type="number" id="artTrimStart" min="0" step="0.1" placeholder="0"></div>
+          <div><label class="field-label">Fim (s)</label><input type="number" id="artTrimEnd" min="0" step="0.1" placeholder="até o fim"></div>
+        </div>
+        <div class="art-btn-row" style="margin-bottom:12px;">
+          <button type="button" class="ghost" id="artTrimSetStart">Início = ponto atual</button>
+          <button type="button" class="ghost" id="artTrimSetEnd">Fim = ponto atual</button>
+        </div>
         <button type="button" class="primary" id="artCultoGenBtn" style="margin-bottom:14px;">Gerar vídeo (.webm)</button>
         <div class="note" style="border-top:none; padding-top:0; margin-top:-6px;">O vídeo é gravado em tempo real, então demora o tamanho dele. Deixe o app aberto e a tela ligada. O texto abaixo é o seu comentário, que aparece em cima da foto ou do vídeo.</div>
       </div>
@@ -3449,7 +3468,7 @@ function artInit() {
   crossImg = new Image();
   crossImg.onload = function () { renderArt(); };
   crossImg.src = CROSS_SRC;
-  ['artBgStyle', 'artFormat', 'artTemplate', 'artChurch', 'artPre', 'artBig', 'artSub', 'artInfo', 'artQuote', 'artRef', 'artDark', 'artBlur', 'artText', 'artTxtPos', 'artTxtAlign', 'artTxtColor', 'artTxtSize', 'artShowName', 'artShowFooter', 'artCultoSel', 'artCultoMode', 'artArtAlpha'].forEach(function (id) {
+  ['artBgStyle', 'artFormat', 'artTemplate', 'artChurch', 'artPre', 'artBig', 'artSub', 'artInfo', 'artQuote', 'artRef', 'artDark', 'artBlur', 'artText', 'artTxtPos', 'artTxtAlign', 'artTxtColor', 'artTxtSize', 'artShowName', 'artShowFooter', 'artCultoSel', 'artCultoMode', 'artArtAlpha', 'artZoom', 'artPosX', 'artPosY'].forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
     el.addEventListener('change', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
@@ -3905,12 +3924,17 @@ function cultoSetVideo(file) {
   v.src = URL.createObjectURL(file);
 }
 
-function drawCover(ctx, src, sw, sh, x, y, w, h) {
-  var sc = Math.max(w / sw, h / sh);
+function drawCover(ctx, src, sw, sh, x, y, w, h, blur) {
+  var z = Math.max(1, Math.min(3, parseFloat($('artZoom').value) || 1));
+  var px = Math.max(0, Math.min(100, parseFloat($('artPosX').value))); if (isNaN(px)) px = 50;
+  var py = Math.max(0, Math.min(100, parseFloat($('artPosY').value))); if (isNaN(py)) py = 50;
+  var sc = Math.max(w / sw, h / sh) * z;
   var dw = sw * sc, dh = sh * sc;
   ctx.save();
   ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  ctx.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  if (blur) { try { ctx.filter = 'blur(10px)'; } catch (e) {} }
+  ctx.drawImage(src, x + (w - dw) * px / 100, y + (h - dh) * py / 100, dw, dh);
+  try { ctx.filter = 'none'; } catch (e) {}
   ctx.restore();
 }
 function paintCulto(canvas, live) {
@@ -3944,8 +3968,10 @@ function paintCulto(canvas, live) {
       drawCover(ctx, vid, mw, mh, 0, 0, W, H);
       ctx.fillStyle = 'rgba(18,9,7,' + (parseFloat($('artDark').value) || 0) + ')';
       ctx.fillRect(0, 0, W, H);
-    } else if (artBg) {
-      drawBackground(ctx, W, H);
+    } else if (media && mw && mh) {
+      drawCover(ctx, media, mw, mh, 0, 0, W, H, $('artBlur').checked);
+      ctx.fillStyle = 'rgba(18,9,7,' + (parseFloat($('artDark').value) || 0) + ')';
+      ctx.fillRect(0, 0, W, H);
     } else {
       drawStyleBackground(ctx, W, H);
     }
@@ -4006,6 +4032,7 @@ function cultoGenerate() {
   if (!v || !v.videoWidth) { alert('Escolha um vídeo primeiro ("Escolher vídeo").'); return; }
   if ($('artCultoMode').value === 'so') { alert('Para gerar vídeo, escolha a montagem "arte em cima" ou "foto/vídeo em cima".'); return; }
   if (!v.captureStream || !window.MediaRecorder) { alert('Este navegador não consegue gravar vídeo. Use o Chrome.'); return; }
+  cultoPreviewStop(false);
   var btn = $('artCultoGenBtn');
   var orig = btn.textContent;
   cultoBusy = true; cultoStop = false;
@@ -4020,7 +4047,7 @@ function cultoGenerate() {
     try { if (wake) wake.release(); } catch (e) {}
     cultoBusy = false; cultoStop = false;
     btn.textContent = orig;
-    try { v.pause(); v.currentTime = 0.05; } catch (e) {}
+    try { v.pause(); v.currentTime = cultoTrim().a + 0.05; } catch (e) {}
   };
   try {
     var cs = rc.captureStream(30);
@@ -4043,14 +4070,15 @@ function cultoGenerate() {
       cultoVideoInfo('✓ Vídeo salvo (' + a.download + ').');
       renderArt();
     };
+    var gtr = cultoTrim();
     v.onended = function () { if (rec.state !== 'inactive') rec.stop(); };
-    v.currentTime = 0;
+    v.currentTime = gtr.a;
     v.muted = false;
     var loop = function () {
       paintCulto(rc, v);
-      if (cultoStop && rec.state !== 'inactive') { rec.stop(); return; }
+      if ((cultoStop || v.currentTime >= gtr.b) && rec.state !== 'inactive') { rec.stop(); return; }
       if (rec.state !== 'inactive') {
-        btn.textContent = 'Gravando ' + Math.round(100 * v.currentTime / (v.duration || 1)) + '% (toque para parar)';
+        btn.textContent = 'Gravando ' + Math.max(0, Math.min(100, Math.round(100 * (v.currentTime - gtr.a) / ((gtr.b - gtr.a) || 1)))) + '% (toque para parar)';
         raf = requestAnimationFrame(loop);
       }
     };
@@ -4063,7 +4091,57 @@ function cultoGenerate() {
   }
 }
 
+function cultoTrim() {
+  var v = cultoVid, dur = (v && v.duration) || 0;
+  var a = parseFloat($('artTrimStart').value); if (isNaN(a) || a < 0) a = 0;
+  var b = parseFloat($('artTrimEnd').value); if (isNaN(b) || b <= 0 || b > dur) b = dur;
+  if (a > dur - 0.5) a = Math.max(0, dur - 0.5);
+  if (b < a + 0.5) b = Math.min(dur, a + 0.5);
+  return { a: a, b: b };
+}
+var cultoPreviewRaf = 0;
+function cultoPreviewStop(reset) {
+  cancelAnimationFrame(cultoPreviewRaf);
+  cultoPreviewRaf = 0;
+  var v = cultoVid;
+  if (v) { try { v.pause(); if (reset) v.currentTime = cultoTrim().a + 0.05; } catch (e) {} }
+  var b = $('artCultoPlayBtn'); if (b) b.textContent = '▶ Tocar prévia (com a arte por cima)';
+  if (!cultoBusy) renderArt();
+}
+function cultoPreviewToggle() {
+  var v = cultoVid;
+  if (!v || !v.videoWidth) { alert('Escolha um vídeo primeiro ("Escolher vídeo").'); return; }
+  if (cultoBusy) return;
+  if (cultoPreviewRaf) { cultoPreviewStop(false); return; }
+  var canvas = $('artCanvas');
+  var tr = cultoTrim();
+  if (v.ended || v.currentTime < tr.a || v.currentTime >= tr.b - 0.1) v.currentTime = tr.a;
+  v.muted = false;
+  v.play().then(function () {
+    $('artCultoPlayBtn').textContent = '⏸ Pausar prévia';
+    if (canvas.scrollIntoView) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var loop = function () {
+      if (!cultoPreviewRaf || cultoBusy) return;
+      paintCulto(canvas, v);
+      if (v.duration) $('artCultoSeek').value = Math.round(1000 * v.currentTime / v.duration);
+      if (v.ended || v.currentTime >= tr.b) { cultoPreviewStop(false); try { v.currentTime = tr.a; } catch (e) {} return; }
+      cultoPreviewRaf = requestAnimationFrame(loop);
+    };
+    cultoPreviewRaf = requestAnimationFrame(loop);
+  }).catch(function (e) { alert('Não consegui tocar o vídeo: ' + e.message); });
+}
+
 function cultoInit() {
+  $('artCultoPlayBtn').addEventListener('click', cultoPreviewToggle);
+  $('artFrameReset').addEventListener('click', function () { $('artZoom').value = 1; $('artPosX').value = 50; $('artPosY').value = 50; renderArt(); });
+  $('artTrimSetStart').addEventListener('click', function () { if (cultoVid) { $('artTrimStart').value = cultoVid.currentTime.toFixed(1); cultoVideoInfo('Início do vídeo: ' + cultoVid.currentTime.toFixed(1) + ' s'); } });
+  $('artTrimSetEnd').addEventListener('click', function () { if (cultoVid) { $('artTrimEnd').value = cultoVid.currentTime.toFixed(1); cultoVideoInfo('Fim do vídeo: ' + cultoVid.currentTime.toFixed(1) + ' s'); } });
+  $('artCultoSeek').addEventListener('input', function () {
+    var v = cultoVid;
+    if (!v || !v.duration) return;
+    v.currentTime = v.duration * parseInt($('artCultoSeek').value, 10) / 1000;
+    if (!cultoPreviewRaf && !cultoBusy) renderArt();
+  });
   $('artCultoFile').addEventListener('change', function (e) { cultoAdd(e.target.files[0]); e.target.value = ''; });
   $('artCultoDelBtn').addEventListener('click', cultoDelete);
   $('artCultoBackupBtn').addEventListener('click', cultoBackup);
@@ -4071,7 +4149,7 @@ function cultoInit() {
   $('artCultoDefaultsBtn').addEventListener('click', cultoDefaults);
   $('artCultoRestore').addEventListener('change', function (e) { cultoRestore(e.target.files[0]); e.target.value = ''; });
   $('artCultoVideo').addEventListener('change', function (e) { cultoSetVideo(e.target.files[0]); e.target.value = ''; });
-  $('artCultoVideoClear').addEventListener('click', function () { cultoVid = null; cultoVideoInfo('Vídeo removido.'); renderArt(); });
+  $('artCultoVideoClear').addEventListener('click', function () { cultoPreviewStop(false); cultoVid = null; cultoVideoInfo('Vídeo removido.'); renderArt(); });
   $('artCultoGenBtn').addEventListener('click', cultoGenerate);
   $('artCultoSel').addEventListener('change', function () { try { localStorage.setItem('cultoSel', $('artCultoSel').value); } catch (e) {} });
   cultoLoadAll();
