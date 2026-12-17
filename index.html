@@ -1144,12 +1144,19 @@
           <option value="base">Foto ou vídeo em cima, arte embaixo (story)</option>
           <option value="so">Só a arte, com o texto por cima</option>
         </select>
+        <label class="field-label">Transparência da arte (quanto a foto ou o vídeo aparece através das letras)</label>
+        <input type="range" id="artArtAlpha" min="0.2" max="1" step="0.05" value="1" style="margin-bottom:4px;">
+        <div class="note" style="border-top:none; padding-top:0; margin:0 0 12px;">Tudo à direita = arte inteira, sem transparência. Mais para a esquerda = letras mais transparentes. Vale nos modos com a arte por cima.</div>
         <input type="file" id="artCultoFile" accept="image/*" class="hidden-input">
-        <input type="text" id="artCultoName" class="field-gap" placeholder="Nome do culto (ex: Domingo Celebração)">
         <div class="art-btn-row">
-          <label for="artCultoFile" class="ghost">Cadastrar arte</label>
+          <label for="artCultoFile" class="ghost">Cadastrar arte nova</label>
           <button type="button" class="ghost" id="artCultoDelBtn">Excluir esta</button>
         </div>
+        <div class="art-btn-row" style="margin-top:8px;">
+          <button type="button" class="ghost" id="artCultoRenameBtn">Renomear esta</button>
+          <button type="button" class="ghost" id="artCultoDefaultsBtn">Restaurar artes padrão</button>
+        </div>
+        <div class="note" style="border-top:none; padding-top:6px; margin-top:6px;">Ao cadastrar, o app pergunta o nome da arte.</div>
         <div class="art-btn-row" style="margin-top:8px;">
           <button type="button" class="ghost" id="artCultoBackupBtn">Salvar cópia das artes</button>
           <label for="artCultoRestore" class="ghost">Restaurar cópia</label>
@@ -3442,7 +3449,7 @@ function artInit() {
   crossImg = new Image();
   crossImg.onload = function () { renderArt(); };
   crossImg.src = CROSS_SRC;
-  ['artBgStyle', 'artFormat', 'artTemplate', 'artChurch', 'artPre', 'artBig', 'artSub', 'artInfo', 'artQuote', 'artRef', 'artDark', 'artBlur', 'artText', 'artTxtPos', 'artTxtAlign', 'artTxtColor', 'artTxtSize', 'artShowName', 'artShowFooter', 'artCultoSel', 'artCultoMode'].forEach(function (id) {
+  ['artBgStyle', 'artFormat', 'artTemplate', 'artChurch', 'artPre', 'artBig', 'artSub', 'artInfo', 'artQuote', 'artRef', 'artDark', 'artBlur', 'artText', 'artTxtPos', 'artTxtAlign', 'artTxtColor', 'artTxtSize', 'artShowName', 'artShowFooter', 'artCultoSel', 'artCultoMode', 'artArtAlpha'].forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
     el.addEventListener('change', function () { if (id === 'artTemplate') syncArtFields(); scheduleRender(); });
@@ -3805,11 +3812,13 @@ function cultoLoadAll() {
 
 function cultoAdd(file) {
   if (!file) return;
-  var nome = ($('artCultoName').value || '').trim() || file.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'Culto';
+  var sug = file.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'Culto';
+  var resp = prompt('Qual o nome desta arte? (ex: Culto de Celebração)', sug);
+  if (resp === null) return;
+  var nome = resp.trim().slice(0, 40) || sug;
   var rec = { id: 'c' + Date.now(), nome: nome, blob: file, criado: Date.now() };
   cultoList.push(rec);
   cultoSave(rec);
-  $('artCultoName').value = '';
   cultoFill(rec.id);
   try { localStorage.setItem('cultoSel', rec.id); } catch (e) {}
   cultoNote('✓ Arte "' + nome + '" cadastrada.');
@@ -3824,6 +3833,25 @@ function cultoDelete() {
   cultoRemove(c.id);
   cultoFill('');
   renderArt();
+}
+function cultoRename() {
+  var c = cultoCurrent();
+  if (!c) { alert('Escolha uma arte na lista primeiro.'); return; }
+  var resp = prompt('Novo nome para esta arte:', c.nome);
+  if (resp === null) return;
+  var nome = resp.trim().slice(0, 40);
+  if (!nome) return;
+  c.nome = nome;
+  cultoSave({ id: c.id, nome: c.nome, blob: c.blob, criado: c.criado });
+  cultoFill(c.id);
+  cultoNote('✓ Nome alterado para "' + nome + '".');
+}
+function cultoDefaults() {
+  if (!confirm('Trazer de volta as 3 artes padrão (Domingo, ABA e Quinta Profética)? As suas artes cadastradas não são apagadas.')) return;
+  try { localStorage.removeItem('cultosSeededIds'); } catch (e) {}
+  cultoList = cultoList.filter(function (c) { return c.id.indexOf('sp') !== 0; });
+  [0, 1, 2].forEach(function (i) { cultoRemove('sp' + i); delete cultoImgs['sp' + i]; });
+  cultoLoadAll().then(function () { cultoNote('✓ Artes padrão restauradas.'); });
 }
 function cultoBackup() {
   if (!cultoList.length) { alert('Não tem nenhuma arte cadastrada.'); return; }
@@ -3924,7 +3952,9 @@ function paintCulto(canvas, live) {
     if (art) {
       var sf = Math.min(W / art.width, H / art.height);
       var fw = art.width * sf, fh = art.height * sf;
+      ctx.globalAlpha = Math.max(0.2, Math.min(1, parseFloat($('artArtAlpha').value) || 1));
       ctx.drawImage(art, (W - fw) / 2, (H - fh) / 2, fw, fh);
+      ctx.globalAlpha = 1;
     } else {
       ctx.fillStyle = '#9aa0a3'; ctx.font = '600 44px ' + FONT; ctx.textAlign = 'center';
       ctx.fillText('Cadastre ou escolha a arte do culto', W / 2, H / 2);
@@ -4037,6 +4067,8 @@ function cultoInit() {
   $('artCultoFile').addEventListener('change', function (e) { cultoAdd(e.target.files[0]); e.target.value = ''; });
   $('artCultoDelBtn').addEventListener('click', cultoDelete);
   $('artCultoBackupBtn').addEventListener('click', cultoBackup);
+  $('artCultoRenameBtn').addEventListener('click', cultoRename);
+  $('artCultoDefaultsBtn').addEventListener('click', cultoDefaults);
   $('artCultoRestore').addEventListener('change', function (e) { cultoRestore(e.target.files[0]); e.target.value = ''; });
   $('artCultoVideo').addEventListener('change', function (e) { cultoSetVideo(e.target.files[0]); e.target.value = ''; });
   $('artCultoVideoClear').addEventListener('click', function () { cultoVid = null; cultoVideoInfo('Vídeo removido.'); renderArt(); });
