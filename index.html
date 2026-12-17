@@ -3895,7 +3895,8 @@ function cultoReq(mode, fn) {
     });
   });
 }
-function cultoSave(rec) { return cultoReq('readwrite', function (st) { return st.put(rec); }).catch(function () {}); }
+function cultoClean(c) { return { id: c.id, nome: c.nome, blob: c.blob, criado: c.criado }; }
+function cultoSave(rec) { return cultoReq('readwrite', function (st) { return st.put(cultoClean(rec)); }).catch(function () {}); }
 function cultoRemove(id) { return cultoReq('readwrite', function (st) { return st.delete(id); }).catch(function () {}); }
 function cultoNote(msg) { var n = $('artCultoNote'); if (n) n.textContent = msg || ''; }
 
@@ -3916,32 +3917,89 @@ function cultoCurrent() {
   for (var i = 0; i < cultoList.length; i++) if (cultoList[i].id === id) return cultoList[i];
   return null;
 }
+function cultoUseImg(c, img) {
+  try {
+    var t = document.createElement('canvas'); t.width = 54; t.height = 68;
+    var tc = t.getContext('2d'); tc.drawImage(img, 0, 0, 54, 68);
+    var d = tc.getImageData(0, 0, 54, 68).data, n = 0;
+    for (var k = 3; k < d.length; k += 4) if (d[k] < 200) n++;
+    c._overlay = n / (54 * 68) > 0.05;
+  } catch (e) { c._overlay = false; }
+  cultoImgs[c.id] = img;
+  c._failed = false;
+  renderArt();
+}
+function cultoFail(c, why) {
+  c._failed = true;
+  c._loading = false;
+  cultoNote('Não consegui abrir a arte "' + c.nome + '"' + (why ? ' (' + why + ')' : '') + '. Toque em "Excluir esta" e cadastre a imagem de novo.');
+  renderArt();
+}
 function currentCultoImg() {
   var c = cultoCurrent();
   if (!c) return null;
   if (cultoImgs[c.id]) return cultoImgs[c.id];
-  if (!c._loading) {
+  if (!c._loading && !c._failed) {
     c._loading = true;
+    var url = URL.createObjectURL(c.blob);
     var img = new Image();
-    img.onload = function () {
-      try {
-        var t = document.createElement('canvas'); t.width = 54; t.height = 68;
-        var tc = t.getContext('2d'); tc.drawImage(img, 0, 0, 54, 68);
-        var d = tc.getImageData(0, 0, 54, 68).data, n = 0;
-        for (var k = 3; k < d.length; k += 4) if (d[k] < 200) n++;
-        c._overlay = n / (54 * 68) > 0.05;
-      } catch (e) { c._overlay = false; }
-      cultoImgs[c.id] = img; renderArt();
+    img.onload = function () { c._loading = false; cultoUseImg(c, img); };
+    img.onerror = function () {
+      // segunda tentativa com outro método de leitura (aguenta imagens maiores)
+      if (window.createImageBitmap) {
+        createImageBitmap(c.blob).then(function (bm) { c._loading = false; cultoUseImg(c, bm); })
+          .catch(function () { cultoFail(c, 'arquivo grande demais ou formato incomum'); });
+      } else { cultoFail(c, 'formato não suportado'); }
     };
-    img.src = URL.createObjectURL(c.blob);
+    img.src = url;
   }
   return null;
+}
+function cultoMsg() {
+  var c = cultoCurrent();
+  if (!c) return 'Cadastre ou escolha a arte do culto';
+  if (c._failed) return 'Não consegui abrir esta arte';
+  return 'Carregando a arte…';
+}
+function cultoDecode(blob) {
+  return new Promise(function (res, rej) {
+    var url = URL.createObjectURL(blob);
+    var im = new Image();
+    im.onload = function () { URL.revokeObjectURL(url); res(im); };
+    im.onerror = function () {
+      URL.revokeObjectURL(url);
+      if (window.createImageBitmap) {
+        createImageBitmap(blob).then(res, function () { rej(new Error('o navegador não conseguiu abrir esta imagem')); });
+      } else { rej(new Error('o navegador não conseguiu abrir esta imagem')); }
+    };
+    im.src = url;
+  });
+}
+// copia os bytes na hora (não depende mais do arquivo da galeria), confere se abre e reduz se for gigante
+function cultoPrepare(file) {
+  return file.arrayBuffer().then(function (buf) {
+    var blob = new Blob([buf], { type: file.type || 'image/png' });
+    return cultoDecode(blob).then(function (img) {
+      var ow = img.width, oh = img.height, MAXSIDE = 2400;
+      var sc = Math.min(1, MAXSIDE / Math.max(ow, oh));
+      if (sc >= 1) return { blob: blob, w: ow, h: oh, ow: ow, oh: oh, scaled: false };
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(ow * sc); cv.height = Math.round(oh * sc);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      return new Promise(function (res, rej) {
+        cv.toBlob(function (b) {
+          if (b) res({ blob: b, w: cv.width, h: cv.height, ow: ow, oh: oh, scaled: true });
+          else rej(new Error('não consegui reduzir a imagem'));
+        }, 'image/png');
+      });
+    });
+  });
 }
 function dataUrlToBlob(u) { return fetch(u).then(function (r) { return r.blob(); }); }
 
 function cultoLoadAll() {
   return cultoReq('readonly', function (st) { return st.getAll(); }).then(function (rows) {
-    cultoList = (rows || []).sort(function (a, b) { return a.criado - b.criado; });
+    cultoList = (rows || []).map(cultoClean).sort(function (a, b) { return a.criado - b.criado; });
   }).catch(function () {
     cultoList = [];
     cultoNote('Atenção: este navegador não deixou guardar as artes. Elas valem só enquanto o app estiver aberto.');
@@ -3975,13 +4033,21 @@ function cultoAdd(file) {
   var resp = prompt('Qual o nome desta arte? (ex: Culto de Celebração)', sug);
   if (resp === null) return;
   var nome = resp.trim().slice(0, 40) || sug;
-  var rec = { id: 'c' + Date.now(), nome: nome, blob: file, criado: Date.now() };
-  cultoList.push(rec);
-  cultoSave(rec);
-  cultoFill(rec.id);
-  try { localStorage.setItem('cultoSel', rec.id); } catch (e) {}
-  cultoNote('✓ Arte "' + nome + '" cadastrada.');
-  renderArt();
+  cultoNote('Lendo a imagem "' + nome + '"…');
+  cultoPrepare(file).then(function (r) {
+    var rec = { id: 'c' + Date.now(), nome: nome, blob: r.blob, criado: Date.now() };
+    cultoList.push(rec);
+    cultoSave(rec);
+    cultoFill(rec.id);
+    try { localStorage.setItem('cultoSel', rec.id); } catch (e) {}
+    var mb = (r.blob.size / 1048576).toFixed(1).replace('.', ',');
+    cultoNote('✓ Arte "' + nome + '" cadastrada (' + r.w + '×' + r.h + ', ' + mb + ' MB' +
+      (r.scaled ? ', reduzida de ' + r.ow + '×' + r.oh + ' para caber no celular' : '') + ').');
+    renderArt();
+  }).catch(function (e) {
+    cultoNote('✗ Não cadastrei "' + nome + '": ' + e.message + '. Tente exportar a imagem de novo como PNG com até 2000 px de largura.');
+    alert('Não consegui cadastrar essa imagem: ' + e.message + '.\n\nTente exportar de novo como PNG com até 2000 px de largura.');
+  });
 }
 function cultoDelete() {
   var c = cultoCurrent();
@@ -4125,7 +4191,7 @@ function paintCulto(canvas, live) {
       ctx.globalAlpha = 1;
     } else {
       ctx.fillStyle = '#9aa0a3'; ctx.font = '600 44px ' + FONT; ctx.textAlign = 'center';
-      ctx.fillText('Cadastre ou escolha a arte do culto', W / 2, H / 2);
+      ctx.fillText(cultoMsg(), W / 2, H / 2);
       ctx.textAlign = 'left';
     }
     if (($('artText').value || '').trim()) drawFreeTemplate(ctx, W, H, H / W > 1.6);
@@ -4138,7 +4204,7 @@ function paintCulto(canvas, live) {
     ctx.drawImage(art, (W - aw) / 2, artY + (aH - ah) / 2, aw, ah);
   } else {
     ctx.fillStyle = '#9aa0a3'; ctx.font = '600 44px ' + FONT; ctx.textAlign = 'center';
-    ctx.fillText('Cadastre ou escolha a arte do culto', W / 2, artY + aH / 2);
+    ctx.fillText(cultoMsg(), W / 2, artY + aH / 2);
     ctx.textAlign = 'left';
   }
   var hasText = ($('artText').value || '').trim();
